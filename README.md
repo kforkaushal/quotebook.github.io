@@ -1,8 +1,8 @@
 # 📖 Quotebook — Timeless Quotes & Visual Poster Studio
 
-> **Live site:** [quotebook.me](https://quotebook.me)
+> **Live site:** [quotebook.me](https://quotebook.me) &bull; **Android App:** [Google Play (`me.quotebook.app`)](https://play.google.com/store/apps/details?id=me.quotebook.app)
 
-**Quotebook** is an editorial, fast-loading static web app featuring a curated library of **1 Million+ quotes across 57 categories**, beautiful background photography via **Picsum Photos** (no API key required), and a full-featured **HTML5 Canvas Poster Studio**.
+**Quotebook** is an editorial, fast-loading static web app and Android application featuring **78,000+ curated quotes across 57 categories** (with 10,000+ quotes offline in the Android app), curated background photography, and a full-featured **HTML5 Canvas Poster Studio**.
 
 ---
 
@@ -10,7 +10,8 @@
 
 | Feature | Description |
 |---|---|
-| **1M+ Curated Quotes** | Search by keyword, author, or any of 57 categories with multi-faceted filtering and popularity sorting |
+| **78,000+ Curated Quotes** | Search by keyword, author, or any of 57 categories with multi-faceted filtering and popularity sorting |
+| **Android App (`me.quotebook.app`)** | 10,000+ offline quotes, live Home Screen Widget, Zen Mode, Personal Bookmarks, and Quote Card Studio on Google Play |
 | **Background Photography** | Deterministic, category-matched HD photos via Picsum Photos — works on any domain, no API key, no CORS issues |
 | **Poster Studio** | Design quote posters on an HTML5 Canvas: 5 overlay styles, 3 aspect ratios (1:1 / 4:5 / 16:9), custom font picker, 1-click PNG download |
 | **Text-to-Speech** | Listen to any quote read aloud using the Web Speech API |
@@ -31,6 +32,7 @@ Quotebook/
 ├── poster.html                       # Dedicated full-page Poster Studio
 ├── about.html                        # About page
 ├── contact.html                      # Contact page
+├── privacy.html                      # Privacy Policy (Web & Android App)
 ├── terms.html                        # Terms & Conditions
 │
 ├── quotes/                           # GENERATED — category & intent pages

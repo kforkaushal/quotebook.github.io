@@ -1,14 +1,20 @@
 # Quotebook
 
-> Quotebook (quotebook.me) is a quote discovery and creation platform with a searchable library of 1,000,000+ curated quotes, 100+ author collections, 290+ topic-specific quote pages across 36 categories, an AI-assisted Poster Studio for turning any quote into a downloadable HD photo poster, and a distraction-free full-screen "Zen Mode" reading experience with ambient photography and auto-narration controls.
+> Quotebook (quotebook.me) is a quote discovery, visual poster creation platform, and Android app (`me.quotebook.app`) with a searchable library of 78,000+ curated quotes (78,483 exact across 57 categories), 103 author collections, 290+ topic-specific quote pages, a free Poster Studio for turning any quote into a downloadable HD photo poster, and a distraction-free full-screen "Zen Mode" reading experience.
 
-Quotebook is built and maintained by Kaushal Patil ([GitHub: kforkaushal](https://github.com/kforkaushal)). The site is a static, client-rendered application (no login/account system) — every quote, author, and category page listed below is publicly and freely accessible with no paywall.
+Quotebook is built and maintained by Kaushal Patil ([GitHub: kforkaushal](https://github.com/kforkaushal)). Every quote, author, and category page listed below is publicly and freely accessible with no paywall or login, and the Quotebook Android app brings 10,000+ quotes offline with a Home Screen Widget.
 
-## Core Pages
+## Core Pages & Mobile App
 
-- [Home](https://quotebook.me/): Landing page: hero quote-of-the-day, live stats (1M+ quotes, 57 categories), Zen Mode showcase, and links into every part of the site.
-- [Explore Quotes](https://quotebook.me/quotes.html): The main quote browser: search 1,000,000+ quotes by author, topic, or keyword; filter by author or sort order; view featured quotes; browse author story-style profile circles; open full-screen Zen Mode.
-- [Poster Studio](https://quotebook.me/poster.html): Turn any quote (or a custom one) into a downloadable, high-resolution photo poster with Pixabay background photography, filters, and text styling — no login required.
+- [Home](https://quotebook.me/): Landing page featuring Today's Quotes, Android App showcase, Zen Mode, Poster Studio preview, and FAQ.
+- [Quotebook Android App (Google Play)](https://play.google.com/store/apps/details?id=me.quotebook.app): Free Android app (`me.quotebook.app`) with 10,000+ offline quotes, Home Screen Widget, Zen Mode, Text-to-Speech, Bookmarks, and Quote Card Studio (1:1, 4:5, 16:9).
+- [Explore Quotes](https://quotebook.me/quotes.html): Search 78,000+ quotes by author, topic, or keyword (`?q=`, `?category=`, `?author=`).
+- [Poster Studio](https://quotebook.me/poster.html): Free 1080x1080 PNG quote poster maker with 1:1, 4:5, and 16:9 ratios — no login required.
+- [100 Most Popular Quotes](https://quotebook.me/quotes/popular-quotes.html): Curated anthology of the 100 most quoted lines of all time with origins, comparison table, audio, and 1-click poster links.
+- [Gandhi Jayanti Quotes](https://quotebook.me/quotes/gandhi-jayanti-quotes.html): Curated collection of 50+ Mahatma Gandhi quotes and wishes.
+- [Visual Quote Gallery](https://quotebook.me/gallery/): Downloadable typography quote posters.
+- [Quote of the Day Archive](https://quotebook.me/quote-of-the-day/): Daily inspirational quote calendar.
+- [Quotebook Blog](https://quotebook.me/blog/): Captions and status guides including [150+ Attitude Status & Captions](https://quotebook.me/blog/attitude-status-captions.html).
 
 ## Quote Categories
 
@@ -488,5 +494,6 @@ Quotebook is built and maintained by Kaushal Patil ([GitHub: kforkaushal](https:
 
 - [About Quotebook](https://quotebook.me/about.html): Background on the project and its mission.
 - [Contact](https://quotebook.me/contact.html): Contact/feedback page.
+- [Privacy Policy](https://quotebook.me/privacy.html): Privacy and data-safety policy for quotebook.me and the Quotebook Android app.
 - [Terms of Service](https://quotebook.me/terms.html): Site terms and usage policy.
 - [XML Sitemap](https://quotebook.me/sitemap.xml): Full machine-readable sitemap of every indexed URL on the site — use this for exhaustive/programmatic crawling rather than this curated file.

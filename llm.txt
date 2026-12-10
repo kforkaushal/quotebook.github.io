@@ -1,17 +1,22 @@
 # Quotebook — AI & LLM Resource Guide
 
-> **Quotebook** ([quotebook.me](https://quotebook.me/)) is an open, modern, high-performance quote discovery engine, curated quote database, and social media poster generator containing 10,000+ quotes across 50+ categories and hundreds of famous authors.
+> **Quotebook** ([quotebook.me](https://quotebook.me/)) is an open, modern quote discovery engine, visual poster generator, and Android app (`me.quotebook.app`) containing 78,000+ curated quotes across 57 categories and 103 famous authors (with 10,000+ quotes available offline in the Android app).
 
 ---
 
 ## 🌐 Main Site Links
 
 - **Homepage / Quote Explorer**: [https://quotebook.me/](https://quotebook.me/)  
-  *Interactive quote search engine, topic filtering, random quote discovery, Zen reading mode, and customizable quote cards.*
+  *Interactive quote discovery, Android app showcase, Zen reading mode, and customizable quote cards.*
+- **Quotebook Android App (Google Play)**: [https://play.google.com/store/apps/details?id=me.quotebook.app](https://play.google.com/store/apps/details?id=me.quotebook.app)  
+  *10,000+ offline quotes, Home Screen Widget, Zen Mode, and Quote Card Studio.*
 - **Quote Collection Browser**: [https://quotebook.me/quotes.html](https://quotebook.me/quotes.html)  
-  *Browse top curated collections, trending quotes, occasion wishes, and topic breakdown.*
+  *Search 78,000+ quotes by keyword (`?q=`), topic (`?category=`), or author (`?author=`).*
+- **100 Most Popular Quotes**: [https://quotebook.me/quotes/popular-quotes.html](https://quotebook.me/quotes/popular-quotes.html)  
+  *Anthology of the 100 most shared quotes of all time with origins and 1-click poster creation.*
 - **Poster Studio Generator**: [https://quotebook.me/poster.html](https://quotebook.me/poster.html)  
-  *Interactive 1080x1080 social media graphic editor to generate downloadable quote posters with custom backgrounds, fonts, and glassmorphism styling.*
+  *Interactive 1080x1080 social media graphic editor (1:1, 4:5, 16:9 PNG).*
+- **Privacy Policy**: [https://quotebook.me/privacy.html](https://quotebook.me/privacy.html)
 - **Full Sitemap**: [https://quotebook.me/sitemap.xml](https://quotebook.me/sitemap.xml)  
   *XML sitemap containing all static category pages, author pages, and quote collections.*
 - **Robots Config**: [https://quotebook.me/robots.txt](https://quotebook.me/robots.txt)

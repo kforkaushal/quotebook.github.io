@@ -1,8 +1,21 @@
 User-agent: *
 Allow: /
+Disallow: /search
+Disallow: /*?
 
-# Block parameterised URLs (filter/sort states, JS-rendered views) and search.
-# These are not unique pages and waste crawl budget.
+# AI Search & Citation Crawlers
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /search
+Disallow: /*?
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /search
+Disallow: /*?
+
+User-agent: Claude-SearchBot
+Allow: /
 Disallow: /search
 Disallow: /*?
 

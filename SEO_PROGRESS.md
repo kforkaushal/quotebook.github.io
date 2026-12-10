@@ -156,15 +156,37 @@ Comprehensive scan of all 626 HTML pages across the repository:
 
 ---
 
-## Phases 3–7 — Planned
+## Phases 3–6 — Completed (2026-12-10)
 
-| Phase | Key work | Spec section |
-|---|---|---|
-| 3 | Title, meta, H1, H2 templates for all page types | P1-1 → P1-4, Section 4 |
-| 4 | Image compression, WebP, srcset, width/height | P1-6 |
-| 5 | Structured data, author consolidation + 301s | Section 5, 4.4 |
-| 6 | Sitemap index, security headers, 404 page, QOTD date bug | Section 6 |
-| 7 | Full re-crawl, PageSpeed, Mobile reports | Section 8 |
+**Date:** 2026-12-10  
+**Scope:** Full-site SEO, GEO, AEO, broken link remediation, image compression, Privacy Policy, QOTD rolling window refresh, and Google Play Android app launch integration (`me.quotebook.app`).
+
+### Summary of changes completed
+1. **Broken Internal Links & Canonicalization (0 remaining):**
+   - Fixed all dead Stoic Philosophy / Writing / Blog / Motivation links across global footers, `index.html`, `blog/index.html`, `blog/attitude-status-captions.html`, and `quotes/famous-quotes/index.html`.
+   - Replaced all 1,465 `../../index` / `../../index#features`, `..//` breadcrumbs, extensionless links in `quotes/writing-literature/`, and remaining `index.html` links with clean canonical URLs (`/`, `./`, `*.html`).
+   - Wired `?q=`, `?search=`, and standalone `?author=` in `src/js/app.js` so `SearchAction`, `404.html` search, and author links work end-to-end.
+2. **Homepage Android App Launch Update (`index.html` + `src/css/style.css`):**
+   - Integrated the newly launched Google Play app (`https://play.google.com/store/apps/details?id=me.quotebook.app`) in the hero CTA, `#androidApp` showcase section (with `feature-graphic.webp` and interactive 7-screenshot Play Store carousel), `MobileApplication` + `FAQPage` JSON-LD, Latest Blog/Anthologies block, and footer.
+3. **On-Page SEO, GEO & AEO Overhaul (All 440 Indexable Pages):**
+   - Reconciled quote counts to verified **78,000+ quotes** (78,483 across 57 categories; 10,000+ offline in Android app) across HTML, `llm.txt`, and `llms.txt`, and stripped UTF-8 BOM from `data/metadata.json`.
+   - Fixed all titles (30–60 chars), meta descriptions (70–155 chars), unique H1s (≤ 70 chars), ≥ 2 H2s per indexable page, ≥ 200 words (expanded `poster.html`, `gallery/index.html`, `contact.html`, `quotes.html`, and all author/category/QOTD templates).
+   - Upgraded author JSON-LD to `ProfilePage` + `Person` and blog schema to `BlogPosting`.
+   - Added `privacy.html` covering Web (Analytics/AdSense) & Android App (`me.quotebook.app`), and updated `robots.txt` for AI search crawlers (`OAI-SearchBot`, `PerplexityBot`, `Claude-SearchBot`).
+4. **Images, Favicons & QOTD Refresh:**
+   - Generated missing `favicon-16x16.png`, `favicon-32x32.png`, and `og-cover.png`, optimized oversized icons, converted Play Store screenshots to lightweight WebPs (`26.9–44.6 KB`), and compressed `zen-mode-showcase1.png` (2,622 KB → `zen-mode-showcase1.webp` 51.4 KB) and `zen-mode-showcase.webp` (515.5 KB → 65.1 KB).
+   - Updated `scripts/optimize_sitemap_and_qotd.py` to roll dynamically to `2026-12-10` with a crude-content filter and regenerated `sitemap.xml` (440 indexable URLs).
+
+### Post-Update Verification (627 HTML pages scanned)
+- **Indexable pages:** 440 | **Noindex pages:** 187 (185 archive/future/filtered QOTD + `404.html` + `index.redirect.html`)
+- **Indexable issues (`title`, `meta desc`, `h1`, `h2`, `words`, `canonical`, `img w/h`, `img alt`, `json-ld`):** **0**
+- **Schema JSON syntax errors:** **0** | **Broken local `<img>` paths:** **0** | **Broken internal `<a>` links:** **0** | **Sitemap mismatch:** **0**
+
+---
+
+## Phase 7 — Remaining Host-Level / External Checks
+- Run live Google Rich Results Test and Mobile/PageSpeed Insights on `https://quotebook.me/` after pushing to GitHub Pages.
+- Submit updated `https://quotebook.me/sitemap.xml` in Google Search Console.
 
 ---
 

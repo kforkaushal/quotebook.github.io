@@ -133,9 +133,11 @@ async function initApp() {
       robotsMeta.content = 'noindex, follow';
     }
 
-    // Check URL parameters (e.g. ?category=Philosophy or ?action=poster)
+    // Check URL parameters (e.g. ?category=Philosophy, ?q=wisdom, ?search=love, ?author=Einstein, or ?action=poster)
     const urlParams = new URLSearchParams(window.location.search);
     const catParam = urlParams.get('category');
+    const qParam = (urlParams.get('q') || urlParams.get('search') || '').trim();
+    const authorParam = (urlParams.get('author') || '').trim();
     const actionParam = urlParams.get('action');
 
     if (isHomePage) {
@@ -178,6 +180,36 @@ async function initApp() {
 
       renderCategoryPills();
       populateAuthorDropdown();
+
+      // Wire ?q= / ?search= / ?author= into the quotes search & filter state
+      const mainSearchInput = document.getElementById('searchInput');
+      const clearSearchBtn = document.getElementById('clearSearchBtn');
+      const authorSelectEl = document.getElementById('authorSelect');
+
+      if (qParam) {
+        state.searchQuery = qParam;
+        if (mainSearchInput) mainSearchInput.value = qParam;
+        if (clearSearchBtn) clearSearchBtn.classList.add('active');
+      } else if (authorParam && actionParam !== 'poster') {
+        const matchedAuthor = state.allQuotes.find(q => q.author && q.author.toLowerCase() === authorParam.toLowerCase());
+        if (matchedAuthor && authorSelectEl) {
+          const exactName = matchedAuthor.author;
+          if (!Array.from(authorSelectEl.options).some(opt => opt.value === exactName)) {
+            const opt = document.createElement('option');
+            opt.value = exactName;
+            opt.textContent = exactName;
+            authorSelectEl.appendChild(opt);
+          }
+          state.selectedAuthor = exactName;
+          authorSelectEl.value = exactName;
+        } else {
+          // Use global Web Worker search when author isn't in initial chunk
+          state.searchQuery = authorParam;
+          if (mainSearchInput) mainSearchInput.value = authorParam;
+          if (clearSearchBtn) clearSearchBtn.classList.add('active');
+        }
+      }
+
       selectHeroQuote();
       applyFilters();
 
