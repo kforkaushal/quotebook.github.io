@@ -1,9 +1,10 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9227354288966999"
-       crossorigin="anonymous"></script>
+    crossorigin="anonymous"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-P7WSN8P37J"></script>
   <script>
@@ -15,8 +16,10 @@
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Quotes Gallery — Download Beautiful Quote Posters</title>
-  <meta name="description" content="Browse our gallery of stunning quotes overlaid on high-quality Pixabay photography. Download them instantly for social media.">
-  <meta name="keywords" content="quote gallery, visual quotes, beautiful quotes, quote posters, shareable quotes, download quotes">
+  <meta name="description"
+    content="Browse our gallery of stunning quotes overlaid on high-quality Pixabay photography. Download them instantly for social media.">
+  <meta name="keywords"
+    content="quote gallery, visual quotes, beautiful quotes, quote posters, shareable quotes, download quotes">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="author" content="Quotebook">
 
@@ -28,7 +31,8 @@
   <meta property="og:site_name" content="Quotebook">
   <meta property="og:locale" content="en_US">
   <meta property="og:title" content="Quotes Gallery — Download Beautiful Quote Posters">
-  <meta property="og:description" content="Browse our gallery of stunning quotes overlaid on high-quality Pixabay photography. Download them instantly for social media.">
+  <meta property="og:description"
+    content="Browse our gallery of stunning quotes overlaid on high-quality Pixabay photography. Download them instantly for social media.">
   <meta property="og:url" content="https://quotebook.me/gallery/">
   <meta property="og:image" content="https://quotebook.me/data/img/quotebook-index.jpg">
   <meta property="og:image:secure_url" content="https://quotebook.me/data/img/quotebook-index.jpg">
@@ -41,7 +45,8 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@quotebookme">
   <meta name="twitter:title" content="Quotes Gallery — Download Beautiful Quote Posters">
-  <meta name="twitter:description" content="Browse our gallery of stunning quotes overlaid on high-quality Pixabay photography. Download them instantly for social media.">
+  <meta name="twitter:description"
+    content="Browse our gallery of stunning quotes overlaid on high-quality Pixabay photography. Download them instantly for social media.">
   <meta name="twitter:image" content="https://quotebook.me/data/img/quotebook-index.jpg">
   <meta name="twitter:image:alt" content="Quotebook Gallery — beautiful visual quote posters ready to share">
 
@@ -73,22 +78,26 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=Caveat:wght@600&display=swap"
+    rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-  
+
   <link rel="stylesheet" href="../src/css/style.css">
   <link rel="stylesheet" href="gallery.css">
-  
+
   <link rel="icon" type="image/png" sizes="32x32" href="../data/img/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="../data/img/favicon-16x16.png">
 </head>
+
 <body class="light-theme quotes-page page-loaded">
 
   <!-- App Header -->
   <header class="app-header">
     <div class="header-container">
       <a href="/" class="brand-logo" id="brandLogo">
-        <div class="logo-icon"><img src="../data/img/logo.svg" alt="Quotebook Logo" width="36" height="36" class="brand-logo-img"></div>
+        <div class="logo-icon"><img src="../data/img/logo.svg" alt="Quotebook Logo" width="36" height="36"
+            class="brand-logo-img"></div>
         <div class="logo-text">
           <span class="logo-title">Quotebook</span>
           <span class="logo-subtitle" id="quoteCountBadge">Poster Gallery</span>
@@ -97,8 +106,10 @@
       <div class="header-search" id="headerSearch">
         <div class="search-input-wrapper" id="searchWrapper">
           <i class="fa-solid fa-magnifying-glass search-icon"></i>
-          <input type="text" id="gallerySearchInput" placeholder="Search this gallery by quote or author..." autocomplete="off">
-          <button class="clear-search-btn" id="galleryClearSearchBtn" aria-label="Clear Search"><i class="fa-solid fa-xmark"></i></button>
+          <input type="text" id="gallerySearchInput" placeholder="Search this gallery by quote or author..."
+            autocomplete="off">
+          <button class="clear-search-btn" id="galleryClearSearchBtn" aria-label="Clear Search"><i
+              class="fa-solid fa-xmark"></i></button>
         </div>
       </div>
       <div class="header-actions" id="headerActions">
@@ -115,12 +126,13 @@
         <i class="fa-solid fa-bars-staggered"></i>
       </button>
     </div>
-    
+
     <nav class="quotes-mobile-drawer" id="galleryMobileDrawer" aria-hidden="true">
       <div class="drawer-inner">
         <div class="drawer-search-box" id="galleryDrawerSearchWrapper">
           <i class="fa-solid fa-magnifying-glass drawer-search-icon"></i>
-          <input type="text" id="drawerSearchInput" placeholder="Search this gallery by quote or author..." autocomplete="off">
+          <input type="text" id="drawerSearchInput" placeholder="Search this gallery by quote or author..."
+            autocomplete="off">
         </div>
 
         <a href="/" class="drawer-item">
@@ -146,10 +158,11 @@
           <i class="fa-solid fa-circle-notch fa-spin"></i> Loading gallery posters...
         </div>
       </div>
-      
+
       <!-- Pagination / Load More Bar -->
       <div class="load-more-container hidden" id="loadMoreContainer" style="text-align: center; margin-top: 3rem;">
-        <button class="btn-load-more" id="btnLoadMore" style="padding: 1rem 3rem; font-size: 1.1rem; border-radius: var(--radius-pill); cursor: pointer; border: 1px solid var(--border-light); background: var(--surface-card); color: var(--text-primary); display: inline-flex; align-items: center; gap: 0.5rem; transition: background 0.3s;">
+        <button class="btn-load-more" id="btnLoadMore"
+          style="padding: 1rem 3rem; font-size: 1.1rem; border-radius: var(--radius-pill); cursor: pointer; border: 1px solid var(--border-light); background: var(--surface-card); color: var(--text-primary); display: inline-flex; align-items: center; gap: 0.5rem; transition: background 0.3s;">
           <span>Load More Quotes</span>
           <i class="fa-solid fa-chevron-down"></i>
         </button>
@@ -157,17 +170,29 @@
     </section>
 
     <!-- Editorial Context & FAQ for SEO / AEO -->
-    <section style="max-width:960px;margin:3.5rem auto 1.5rem;padding:2rem;background:var(--surface-card);border:1px solid var(--border-light);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);">
-      <h2 style="font-family:var(--font-serif);font-size:1.9rem;color:var(--text-primary);margin-bottom:0.75rem;">Curated Typography Quote Posters</h2>
+    <section
+      style="max-width:960px;margin:3.5rem auto 1.5rem;padding:2rem;background:var(--surface-card);border:1px solid var(--border-light);border-radius:var(--radius-lg);box-shadow:var(--shadow-sm);">
+      <h2 style="font-family:var(--font-serif);font-size:1.9rem;color:var(--text-primary);margin-bottom:0.75rem;">
+        Curated Typography Quote Posters</h2>
       <p style="color:var(--text-secondary);line-height:1.7;margin-bottom:1.75rem;">
-        Every card in the Visual Quotes Gallery pairs verified lines from classic philosophers, novelists, and modern thinkers with curated background photography. Click any poster to download a share-ready graphic for Instagram, WhatsApp Status, or desktop study — or customize your own layout inside <a href="../poster.html" style="color:var(--accent-primary);font-weight:600;">Poster Studio</a>.
+        Every card in the Visual Quotes Gallery pairs verified lines from classic philosophers, novelists, and modern
+        thinkers with curated background photography. Click any poster to download a share-ready graphic for Instagram,
+        WhatsApp Status, or desktop study — or customize your own layout inside <a href="../poster.html"
+          style="color:var(--accent-primary);font-weight:600;">Poster Studio</a>.
       </p>
-      <h2 style="font-family:var(--font-serif);font-size:1.7rem;color:var(--text-primary);margin-bottom:0.75rem;">Explore More Collections &amp; Mobile App</h2>
+      <h2 style="font-family:var(--font-serif);font-size:1.7rem;color:var(--text-primary);margin-bottom:0.75rem;">
+        Explore More Collections &amp; Mobile App</h2>
       <p style="color:var(--text-secondary);line-height:1.7;margin-bottom:1.25rem;">
-        Looking for a specific thinker or mood? Browse our <a href="../quotes/popular-quotes.html" style="color:var(--accent-primary);font-weight:600;">100 Most Popular Quotes</a>, explore <a href="../authors/" style="color:var(--accent-primary);font-weight:600;">100+ Author Archives</a>, or install the <a href="https://play.google.com/store/apps/details?id=me.quotebook.app" target="_blank" rel="noopener noreferrer" style="color:var(--accent-primary);font-weight:600;">Quotebook Android app</a> for offline quote cards and home screen widgets.
+        Looking for a specific thinker or mood? Browse our <a href="../quotes/popular-quotes.html"
+          style="color:var(--accent-primary);font-weight:600;">100 Most Popular Quotes</a>, explore <a
+          href="../authors/" style="color:var(--accent-primary);font-weight:600;">100+ Author Archives</a>, or install
+        the <a href="https://play.google.com/store/apps/details?id=me.quotebook.app" target="_blank"
+          rel="noopener noreferrer" style="color:var(--accent-primary);font-weight:600;">Quotebook Android app</a> for
+        offline quote cards and home screen widgets.
       </p>
       <p style="color:var(--text-secondary);line-height:1.7;margin:0;">
-        All visual posters in the gallery are free to download in high resolution with zero sign-up or watermarks — ideal for Instagram posts, WhatsApp Status updates, classroom walls, and daily study inspiration.
+        All visual posters in the gallery are free to download in high resolution with zero sign-up or watermarks —
+        ideal for Instagram posts, WhatsApp Status updates, classroom walls, and daily study inspiration.
       </p>
     </section>
   </main>
@@ -177,10 +202,12 @@
     <div class="footer-container">
       <div class="footer-brand">
         <div class="brand-logo">
-          <div class="logo-icon"><img src="../data/img/logo.svg" alt="Quotebook Logo" width="36" height="36" class="brand-logo-img"></div>
+          <div class="logo-icon"><img src="../data/img/logo.svg" alt="Quotebook Logo" width="36" height="36"
+              class="brand-logo-img"></div>
           <span class="logo-title">Quotebook</span>
         </div>
-        <p>A modern editorial web application &amp; Android app for discovering quotes, listening aloud, and generating visual quote posters.</p>
+        <p>A modern editorial web application &amp; Android app for discovering quotes, listening aloud, and generating
+          visual quote posters.</p>
       </div>
 
       <div class="footer-links">
@@ -216,4 +243,5 @@
   <script src="../src/js/config.js"></script>
   <script src="gallery.js"></script>
 </body>
+
 </html>
