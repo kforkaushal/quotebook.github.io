@@ -1,0 +1,14 @@
+[
+ {
+  "mode": "redesign",
+  "depth": "full",
+  "scope": "site",
+  "theme": "ink",
+  "shape": "Conversational FAQ",
+  "genre": "editorial",
+  "fingerprint": "Flush|Asymmetric two-column|Hairline|Solid Ink|Screen-framed|None",
+  "imagery": "product screenshots 7, bespoke posters 4, zen previews 2",
+  "note": "Full Ink OKLCH redesign of Quotebook home + 625 inner HTML pages and unified style.css",
+  "date": "2026-12-10"
+ }
+]

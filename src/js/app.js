@@ -1,7 +1,18 @@
 /**
  * QUOTEBOOK - Main Application Logic
- * Integrates 39,000+ quotes JSON data, Pixabay API photography, Web Speech synthesis, and Poster Studio.
+ * Integrates curated quotes JSON datasets, dynamic Zen backgrounds, Web Speech synthesis, and Poster Studio.
  */
+
+// Resolve relative root prefix dynamically so subdirectory pages (quotes/, authors/, blog/, gallery/, quote-of-the-day/) fetch /data/ cleanly
+const QB_ROOT = (() => {
+  const scriptEl = document.currentScript || document.querySelector('script[src*="app.js"]');
+  if (scriptEl) {
+    const src = scriptEl.getAttribute('src') || '';
+    const idx = src.indexOf('src/js/app.js');
+    if (idx >= 0) return src.slice(0, idx);
+  }
+  return '';
+})();
 
 // Global State
 const state = {
@@ -95,7 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
   // Page load fade-in
   document.body.classList.add('page-loaded');
   initPageTransitions();
-  
+
   initApp();
 });
 
@@ -108,13 +119,12 @@ async function initApp() {
   updateDataSaverButtonUI();
 
   const isQuotesPage = document.body.classList.contains('quotes-page');
-  const isHomePage = document.body.classList.contains('home-page');
   const isPosterPage = document.body.classList.contains('poster-page-body');
 
   if (isQuotesPage || isPosterPage) {
     initPosterStudio();
   }
-  
+
   if (isQuotesPage) {
     updateBookmarkBadge();
   }
@@ -140,8 +150,10 @@ async function initApp() {
     const authorParam = (urlParams.get('author') || '').trim();
     const actionParam = urlParams.get('action');
 
-    if (isHomePage) {
+    if (document.getElementById('homeCardQuote')) {
       initHomeHeroCard();
+    }
+    if (document.getElementById('deviceMockupFrame')) {
       initHomeDeviceShowcase();
     }
 
@@ -156,7 +168,7 @@ async function initApp() {
             matchedCat = baseCategory;
           }
         }
-        
+
         // Fuzzy & Slug matching fallback
         if (!matchedCat) {
           const catClean = catParam.toLowerCase().replace(/[^a-z0-9]/g, '');
@@ -217,7 +229,7 @@ async function initApp() {
         const customQuoteText = urlParams.get('quote');
         const customQuoteAuthor = urlParams.get('author');
         const customQuoteCat = urlParams.get('category');
-        
+
         let targetQuote = state.heroQuote || state.allQuotes[0];
         if (customQuoteText) {
           targetQuote = {
@@ -231,10 +243,10 @@ async function initApp() {
         }, 400);
       }
     }
-    
+
     // Set up listeners for Today's Quotes section on landing page
     setupTodaysQuotesListeners();
-    
+
     // Run scroll-reveal on static cards
     initScrollReveal();
 
@@ -250,7 +262,7 @@ async function initApp() {
 function setupTodaysQuotesListeners() {
   const container = document.getElementById('todaysQuotesGrid');
   if (!container) return;
-  
+
   // Copy Event
   container.querySelectorAll('.btn-copy').forEach(btn => {
     btn.addEventListener('click', (e) => {
@@ -259,7 +271,7 @@ function setupTodaysQuotesListeners() {
       copyToClipboard(q, a);
     });
   });
-  
+
   // Speak Event
   container.querySelectorAll('.btn-speak').forEach(btn => {
     btn.addEventListener('click', (e) => {
@@ -268,14 +280,14 @@ function setupTodaysQuotesListeners() {
       speakQuote(q, a);
     });
   });
-  
+
   // Poster Event
   container.querySelectorAll('.btn-poster').forEach(btn => {
     btn.addEventListener('click', (e) => {
       const q = e.currentTarget.dataset.quote;
       const a = e.currentTarget.dataset.author;
       const c = e.currentTarget.dataset.cat;
-      window.location.href = `quotes?action=poster&quote=${encodeURIComponent(q)}&author=${encodeURIComponent(a)}&category=${encodeURIComponent(c)}`;
+      window.location.href = `${QB_ROOT}poster.html?quote=${encodeURIComponent(q)}&author=${encodeURIComponent(a)}&category=${encodeURIComponent(c)}`;
     });
   });
 }
@@ -284,7 +296,7 @@ function setupTodaysQuotesListeners() {
 async function initHomeHeroCard() {
   if (state.allQuotes.length === 0) return;
   const sample = state.allQuotes[Math.floor(Math.random() * state.allQuotes.length)];
-  
+
   const quoteEl = document.getElementById('homeCardQuote');
   const authorEl = document.getElementById('homeCardAuthor');
   const catEl = document.getElementById('homeCardCat');
@@ -345,17 +357,44 @@ async function initHomeDeviceShowcase() {
   const nextBtn = document.getElementById('mockupBtnNext');
   const prevBtn = document.getElementById('mockupBtnPrev');
   const speakBtn = document.getElementById('mockupBtnSpeak');
+  const playBtn = document.getElementById('mockupBtnPlay');
+  let mockupStreamTimer = null;
+
+  if (playBtn) {
+    playBtn.setAttribute('aria-pressed', 'false');
+    playBtn.addEventListener('click', () => {
+      const shortQuotes = state.allQuotes.filter(q => q.quote.length <= 85);
+      const poolLen = (shortQuotes.length > 0 ? shortQuotes.length : state.allQuotes.length) || 1;
+      if (mockupStreamTimer) {
+        clearInterval(mockupStreamTimer);
+        mockupStreamTimer = null;
+        playBtn.textContent = 'Stream';
+        playBtn.setAttribute('aria-pressed', 'false');
+      } else {
+        playBtn.textContent = 'Pause';
+        playBtn.setAttribute('aria-pressed', 'true');
+        mockupStreamTimer = setInterval(() => {
+          mockupCurrentIndex = (mockupCurrentIndex + 1) % poolLen;
+          updateHomeDeviceQuote();
+        }, 3500);
+      }
+    });
+  }
 
   if (nextBtn) {
     nextBtn.addEventListener('click', () => {
-      mockupCurrentIndex = (mockupCurrentIndex + 1) % (state.allQuotes.length || 1);
+      const shortQuotes = state.allQuotes.filter(q => q.quote.length <= 85);
+      const poolLen = (shortQuotes.length > 0 ? shortQuotes.length : state.allQuotes.length) || 1;
+      mockupCurrentIndex = (mockupCurrentIndex + 1) % poolLen;
       updateHomeDeviceQuote();
     });
   }
 
   if (prevBtn) {
     prevBtn.addEventListener('click', () => {
-      mockupCurrentIndex = (mockupCurrentIndex - 1 + state.allQuotes.length) % (state.allQuotes.length || 1);
+      const shortQuotes = state.allQuotes.filter(q => q.quote.length <= 85);
+      const poolLen = (shortQuotes.length > 0 ? shortQuotes.length : state.allQuotes.length) || 1;
+      mockupCurrentIndex = (mockupCurrentIndex - 1 + poolLen) % poolLen;
       updateHomeDeviceQuote();
     });
   }
@@ -372,7 +411,7 @@ async function initHomeDeviceShowcase() {
 
 async function updateHomeDeviceQuote() {
   if (state.allQuotes.length === 0) return;
-  
+
   // Filter for shorter quotes so the Zen Mode mockup looks clean and doesn't overflow
   const shortQuotes = state.allQuotes.filter(q => q.quote.length <= 85);
   const pool = shortQuotes.length > 0 ? shortQuotes : state.allQuotes;
@@ -391,12 +430,12 @@ async function updateHomeDeviceQuote() {
     const query = categoryImageMap[q.category] || q.category;
     const images = await fetchPixabayImages(query, 3);
     const applyMockupFallback = () => {
-      bgEl.style.backgroundImage = 'linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #2d3561 100%)';
-      bgEl.style.opacity = '1';
+      bgEl.style.backgroundImage = `url('${QB_ROOT}data/img/zen-backdrop-warm.webp'), linear-gradient(135deg, #211D1A 0%, #3E271E 60%, #8C3D1D 100%)`;
+      bgEl.style.opacity = '0.68';
     };
     if (images.length > 0) {
       const bgUrl = images[Math.floor(Math.random() * images.length)].webformatURL;
-      setSmoothBackgroundImage(bgEl, bgUrl, applyMockupFallback);
+      setSmoothBackgroundImage(bgEl, bgUrl, applyMockupFallback, '0.42');
     } else {
       applyMockupFallback();
     }
@@ -409,7 +448,7 @@ async function updateHomeDeviceQuote() {
 // NOTE: crossOrigin is intentionally NOT set here — these backgrounds are only
 // ever used as CSS background-image, never drawn onto <canvas>, so CORS headers
 // are not needed and setting crossOrigin would add an extra failure mode for free.
-function setSmoothBackgroundImage(element, imageUrl, onFail) {
+function setSmoothBackgroundImage(element, imageUrl, onFail, targetOpacity = '1') {
   if (!element || !imageUrl) return;
 
   const tempImg = new Image();
@@ -430,7 +469,7 @@ function setSmoothBackgroundImage(element, imageUrl, onFail) {
     clearTimeout(fallbackTimer);
     element.style.transition = 'opacity 0.4s ease-in-out, background-image 0.4s ease-in-out';
     element.style.backgroundImage = `url('${imageUrl}')`;
-    element.style.opacity = '1';
+    element.style.opacity = targetOpacity;
   };
 
   tempImg.onerror = () => {
@@ -448,7 +487,7 @@ function setSmoothBackgroundImage(element, imageUrl, onFail) {
 async function loadQuotesData() {
   // Stage 1: Load lightweight featured dataset FIRST for instant sub-10ms UI render
   try {
-    const resFeatured = await fetch('data/featured_quotes.json');
+    const resFeatured = await fetch(`${QB_ROOT}data/featured_quotes.json`);
     if (resFeatured.ok) {
       const featData = await resFeatured.json();
       processDataset(featData);
@@ -459,10 +498,10 @@ async function loadQuotesData() {
 
   // Stage 2: Load metadata to populate category dropdowns
   try {
-    const resMeta = await fetch('data/metadata.json');
+    const resMeta = await fetch(`${QB_ROOT}data/metadata.json`);
     if (resMeta.ok) {
       const metadata = await resMeta.json();
-      
+
       // Initialize empty categories map from metadata
       Object.keys(metadata.categories).forEach(catName => {
         if (!state.categoriesMap[catName]) {
@@ -479,29 +518,29 @@ async function loadQuotesData() {
 
       if (typeof renderCategoryPills === 'function') renderCategoryPills();
       if (typeof populateAuthorDropdown === 'function') populateAuthorDropdown();
-      
+
       // Initialize Web Worker for massive global searching
       if (window.Worker && !state.searchWorker) {
-          state.searchWorker = new Worker('src/js/searchWorker.js');
-          const files = Object.values(metadata.categories).map(c => c.file);
-          state.searchWorker.postMessage({ type: 'INIT', payload: { files } });
-          
-          state.searchWorker.onmessage = function(e) {
-              const { type, payload } = e.data;
-              if (type === 'RESULTS') {
-                  // Append new unique results
-                  payload.results.forEach(r => {
-                      if (!state.workerSearchResults.some(existing => existing.quote === r.quote)) {
-                          state.workerSearchResults.push(r);
-                      }
-                  });
-                  
-                  // If still on the same query and in global view, re-render!
-                  if (state.activeCategory === 'all' && state.searchQuery && state.searchQuery === state.currentWorkerQuery) {
-                      applyFilters(true); // true = skip triggering a new search
-                  }
+        state.searchWorker = new Worker(`${QB_ROOT}src/js/searchWorker.js`);
+        const files = Object.values(metadata.categories).map(c => c.file);
+        state.searchWorker.postMessage({ type: 'INIT', payload: { files } });
+
+        state.searchWorker.onmessage = function (e) {
+          const { type, payload } = e.data;
+          if (type === 'RESULTS') {
+            // Append new unique results
+            payload.results.forEach(r => {
+              if (!state.workerSearchResults.some(existing => existing.quote === r.quote)) {
+                state.workerSearchResults.push(r);
               }
-          };
+            });
+
+            // If still on the same query and in global view, re-render!
+            if (state.activeCategory === 'all' && state.searchQuery && state.searchQuery === state.currentWorkerQuery) {
+              applyFilters(true); // true = skip triggering a new search
+            }
+          }
+        };
       }
     }
   } catch (err) {
@@ -510,17 +549,17 @@ async function loadQuotesData() {
 }
 
 // Lazy load a specific category when selected
-window.lazyLoadCategory = async function(catName) {
+window.lazyLoadCategory = async function (catName) {
   const catObj = state.categoriesMap[catName];
   if (!catObj || catObj.loaded || !catObj._meta) return true;
-  
+
   try {
-    const res = await fetch(catObj._meta.file);
+    const res = await fetch(`${QB_ROOT}${catObj._meta.file.replace(/^\/+/, '')}`);
     if (res.ok) {
       const data = await res.json();
       catObj.quotes = data.quotes || [];
       catObj.loaded = true;
-      
+
       // Append to allQuotes
       catObj.quotes.forEach(q => {
         state.allQuotes.push({
@@ -531,7 +570,7 @@ window.lazyLoadCategory = async function(catName) {
           category: catName
         });
       });
-      
+
       if (typeof populateAuthorDropdown === 'function') populateAuthorDropdown();
       return true;
     }
@@ -545,7 +584,7 @@ window.lazyLoadCategory = async function(catName) {
 function processDataset(dataObj) {
   state.quotesData = dataObj;
   state.categoriesMap = dataObj.categories || {};
-  
+
   const quotesList = [];
   Object.keys(state.categoriesMap).forEach(catName => {
     const catObj = state.categoriesMap[catName];
@@ -574,7 +613,7 @@ function renderCategoryPills() {
   const container = document.getElementById('categoryPills');
   if (!container) return;
   const catNames = Object.keys(state.categoriesMap);
-  
+
   let html = `<button class="category-pill ${state.activeCategory === 'all' ? 'active' : ''}" data-category="all">
     <i class="fa-solid fa-layer-group"></i> All Quotes (${state.allQuotes.length})
   </button>`;
@@ -595,12 +634,12 @@ function renderCategoryPills() {
       container.querySelectorAll('.category-pill').forEach(p => p.classList.remove('active'));
       pill.classList.add('active');
       state.activeCategory = pill.dataset.category;
-      
+
       // Lazy load the category if not "all"
       if (state.activeCategory !== 'all') {
         await window.lazyLoadCategory(state.activeCategory);
       }
-      
+
       state.currentPage = 1;
       applyFilters();
     });
@@ -612,7 +651,7 @@ function populateAuthorDropdown() {
   const select = document.getElementById('authorSelect');
   if (!select) return;
   const authorCounts = {};
-  
+
   state.allQuotes.forEach(q => {
     if (q.author && q.author !== 'Unknown') {
       authorCounts[q.author] = (authorCounts[q.author] || 0) + 1;
@@ -683,56 +722,56 @@ async function selectHeroQuote(quote = null) {
 
 // Map every quote category to a stable Picsum photo seed (integer 1–1000)
 const categoryPicsumSeed = {
-  'Age & Aging':                 27,
-  'Ambition & Goals':            18,
-  'Art & Creativity':            103,
-  'Beauty & Aesthetics':         74,
-  'Books & Reading':             24,
-  'Change & Growth':             15,
-  'Character & Integrity':       42,
-  'Courage & Bravery':           116,
-  'Death & Mortality':           64,
-  'Dreams & Aspirations':        11,
-  'Education & Learning':        29,
-  'Equality & Justice':          60,
-  'Experience & Practice':       39,
-  'Failure & Resilience':        85,
-  'Faith & Spirituality':        96,
-  'Family & Parenting':          43,
-  'Famous Quotes':               80,
-  'Fear & Courage':              112,
-  'Freedom & Liberty':            4,
-  'Friendship & Companionship':   50,
-  'Future & Progress':           200,
-  'Gratitude & Thankfulness':    57,
-  'Happiness & Joy':             58,
-  'Health & Wellness':           237,
-  'Hope & Optimism':             23,
-  'Humor & Wit':                 99,
-  'Imagination & Creativity':    167,
-  'Kindness & Compassion':       63,
-  'Life & Living':               33,
-  'Love & Relationships':        76,
-  'Mind & Consciousness':        119,
-  'Money & Wealth':              155,
-  'Motivation & Inspiration':    177,
-  'Music & Art':                 145,
-  'Nature & Environment':         3,
-  'Patience & Perseverance':     190,
-  'Peace & Harmony':             91,
-  'Philosophy & Thinking':       129,
-  'Power & Leadership':          65,
-  'Purpose & Meaning':           321,
-  'Science & Discovery':         250,
-  'Self & Identity':             117,
-  'Simplicity & Minimalism':     137,
-  'Strength & Resilience':       166,
-  'Success & Achievement':       380,
-  'Technology & Innovation':     202,
-  'Time & Patience':             231,
-  'Truth & Honesty':             98,
-  'Wisdom & Knowledge':          122,
-  'Work & Career':               274
+  'Age & Aging': 27,
+  'Ambition & Goals': 18,
+  'Art & Creativity': 103,
+  'Beauty & Aesthetics': 74,
+  'Books & Reading': 24,
+  'Change & Growth': 15,
+  'Character & Integrity': 42,
+  'Courage & Bravery': 116,
+  'Death & Mortality': 64,
+  'Dreams & Aspirations': 11,
+  'Education & Learning': 29,
+  'Equality & Justice': 60,
+  'Experience & Practice': 39,
+  'Failure & Resilience': 85,
+  'Faith & Spirituality': 96,
+  'Family & Parenting': 43,
+  'Famous Quotes': 80,
+  'Fear & Courage': 112,
+  'Freedom & Liberty': 4,
+  'Friendship & Companionship': 50,
+  'Future & Progress': 200,
+  'Gratitude & Thankfulness': 57,
+  'Happiness & Joy': 58,
+  'Health & Wellness': 237,
+  'Hope & Optimism': 23,
+  'Humor & Wit': 99,
+  'Imagination & Creativity': 167,
+  'Kindness & Compassion': 63,
+  'Life & Living': 33,
+  'Love & Relationships': 76,
+  'Mind & Consciousness': 119,
+  'Money & Wealth': 155,
+  'Motivation & Inspiration': 177,
+  'Music & Art': 145,
+  'Nature & Environment': 3,
+  'Patience & Perseverance': 190,
+  'Peace & Harmony': 91,
+  'Philosophy & Thinking': 129,
+  'Power & Leadership': 65,
+  'Purpose & Meaning': 321,
+  'Science & Discovery': 250,
+  'Self & Identity': 117,
+  'Simplicity & Minimalism': 137,
+  'Strength & Resilience': 166,
+  'Success & Achievement': 380,
+  'Technology & Innovation': 202,
+  'Time & Patience': 231,
+  'Truth & Honesty': 98,
+  'Wisdom & Knowledge': 122,
+  'Work & Career': 274
 };
 
 /**
@@ -746,14 +785,14 @@ const categoryPicsumSeed = {
 function buildPicsumImage(seed, width = 1280, height = 853) {
   const base = `https://picsum.photos/seed/${seed}`;
   return {
-    id:         seed,
-    url:        `${base}/${width}/${height}`,
-    fullUrl:    `${base}/${width}/${height}`,
+    id: seed,
+    url: `${base}/${width}/${height}`,
+    fullUrl: `${base}/${width}/${height}`,
     previewUrl: `${base}/320/214`,
     // Legacy aliases so existing code using .webformatURL / .largeImageURL still works:
-    webformatURL:  `${base}/${width}/${height}`,
+    webformatURL: `${base}/${width}/${height}`,
     largeImageURL: `${base}/${width}/${height}`,
-    previewURL:    `${base}/320/214`,
+    previewURL: `${base}/320/214`,
     tags: `picsum seed ${seed}`
   };
 }
@@ -798,36 +837,36 @@ function applyFilters(skipWorkerTrigger = false) {
   // Search Input Query Filter
   if (state.searchQuery) {
     const qLower = state.searchQuery.toLowerCase();
-    
+
     // Global Search: if we are in 'all' category
     if (state.activeCategory === 'all') {
       // Trigger Web Worker if it's a new query
       if (!skipWorkerTrigger && state.searchWorker && state.searchQuery !== state.currentWorkerQuery) {
-          state.currentWorkerQuery = state.searchQuery;
-          state.workerSearchResults = []; // reset results
-          state.searchWorker.postMessage({ type: 'SEARCH', payload: { query: qLower } });
+        state.currentWorkerQuery = state.searchQuery;
+        state.workerSearchResults = []; // reset results
+        state.searchWorker.postMessage({ type: 'SEARCH', payload: { query: qLower } });
       }
-      
+
       // Filter whatever is in allQuotes instantly
-      const localMatches = list.filter(q => 
+      const localMatches = list.filter(q =>
         q.quote.toLowerCase().includes(qLower) ||
         q.author.toLowerCase().includes(qLower) ||
         (q.tags && q.tags.some(t => t.toLowerCase().includes(qLower)))
       );
-      
+
       // Combine local matches with streamed worker matches
       list = [...localMatches];
-      
+
       // Add worker results avoiding duplicates
       state.workerSearchResults.forEach(wr => {
-          if (!list.some(l => l.quote === wr.quote)) {
-              list.push(wr);
-          }
+        if (!list.some(l => l.quote === wr.quote)) {
+          list.push(wr);
+        }
       });
-      
+
     } else {
       // Local Category Search
-      list = list.filter(q => 
+      list = list.filter(q =>
         q.quote.toLowerCase().includes(qLower) ||
         q.author.toLowerCase().includes(qLower) ||
         (q.tags && q.tags.some(t => t.toLowerCase().includes(qLower)))
@@ -869,7 +908,7 @@ function applyFilters(skipWorkerTrigger = false) {
   } else {
     updateSEO(
       `Quotes Library & Canvas Poster Studio — Quotebook`,
-      `Discover 1 Million+ curated quotes, listen with speech synthesis, and create high-resolution quote posters.`
+      `Discover 78,000+ curated quotes, listen with speech synthesis, and create high-resolution quote posters.`
     );
   }
 }
@@ -950,13 +989,34 @@ function renderQuotesGrid() {
 }
 
 // 7. Actions: Copy, Speak, Bookmark
+function fallbackCopyText(text) {
+  const textarea = document.createElement('textarea');
+  textarea.value = text;
+  textarea.style.position = 'fixed';
+  textarea.style.opacity = '0';
+  document.body.appendChild(textarea);
+  textarea.select();
+  let ok = false;
+  try {
+    ok = document.execCommand('copy');
+  } catch (e) {
+    ok = false;
+  }
+  document.body.removeChild(textarea);
+  return ok;
+}
+
 function copyToClipboard(text, author) {
   const formatted = `"${text}" — ${author}`;
-  navigator.clipboard.writeText(formatted).then(() => {
-    showToast('Quote copied to clipboard!');
-  }).catch(() => {
-    showToast('Failed to copy quote.');
-  });
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(formatted).then(() => {
+      showToast('Quote copied to clipboard!');
+    }).catch(() => {
+      showToast(fallbackCopyText(formatted) ? 'Quote copied to clipboard!' : 'Failed to copy quote.');
+    });
+  } else {
+    showToast(fallbackCopyText(formatted) ? 'Quote copied to clipboard!' : 'Failed to copy quote.');
+  }
 }
 
 function speakQuote(text, author) {
@@ -1014,6 +1074,8 @@ function updateBookmarkBadge() {
 
 // 8. Poster Studio Integration
 function initPosterStudio() {
+  const canvasEl = document.getElementById('posterCanvas');
+  if (!canvasEl || typeof PosterStudio === 'undefined') return;
   posterStudioInstance = new PosterStudio('posterCanvas');
 
   // Overlay presets
@@ -1041,7 +1103,7 @@ function initPosterStudio() {
       btn.classList.add('active');
       const ratio = btn.dataset.ratio;
       posterStudioInstance.setRatio(ratio);
-      const noteEl = document.querySelector('.preview-note');
+      const noteEl = document.querySelector('.poster-preview-panel .preview-note');
       if (noteEl) {
         const dimStr = ratio === '4:5' ? '1080 × 1350' : (ratio === '16:9' ? '1920 × 1080' : '1080 × 1080');
         noteEl.textContent = `High Resolution PNG Export (${dimStr})`;
@@ -1053,40 +1115,69 @@ function initPosterStudio() {
   const btnDownload = document.getElementById('btnDownloadPoster');
   if (btnDownload) {
     btnDownload.onclick = () => {
-      posterStudioInstance.downloadPNG();
+      posterStudioInstance.downloadPNG('quotebook-poster.png');
       showToast('Poster image exported successfully!');
     };
   }
 
-  // Pixabay search button
+  // Pixabay / Stock photo search button
   const btnSearch = document.getElementById('btnSearchPixabay');
   const inputQuery = document.getElementById('pixabayQueryInput');
   if (btnSearch && inputQuery) {
     btnSearch.onclick = () => {
       const q = inputQuery.value.trim();
-      if (q) loadPixabayThumbs(q);
+      if (q) loadPixabayThumbs(q, true);
     };
-    inputQuery.onkeypress = (e) => {
+    inputQuery.onkeydown = (e) => {
       if (e.key === 'Enter') {
+        e.preventDefault();
         const q = inputQuery.value.trim();
-        if (q) loadPixabayThumbs(q);
+        if (q) loadPixabayThumbs(q, true);
       }
     };
   }
 
-  // Custom text inputs for standalone poster.html page
+  // Custom text inputs & URL hydration for standalone poster.html page
   const customQuoteInput = document.getElementById('customQuoteInput');
   const customAuthorInput = document.getElementById('customAuthorInput');
-  
+
   if (customQuoteInput && customAuthorInput) {
+    const urlParams = new URLSearchParams(window.location.search);
+    const initialQuote = urlParams.get('quote');
+    const initialAuthor = urlParams.get('author');
+    const initialCategory = urlParams.get('category');
+    let activeCategory = initialCategory || 'Books & Reading';
+
+    if (initialQuote) {
+      customQuoteInput.value = initialQuote;
+      customAuthorInput.value = initialAuthor || 'Unknown';
+      posterStudioInstance.setQuote(initialQuote, initialAuthor || 'Unknown', initialCategory || 'Editorial');
+    } else {
+      posterStudioInstance.render();
+    }
+
+    // Automatically populate background gallery thumbnails on standalone poster.html load
+    const initialBgQuery = (initialCategory && categoryImageMap[initialCategory])
+      ? categoryImageMap[initialCategory]
+      : (initialCategory || 'calm warm nature');
+    const bgQueryInput = document.getElementById('pixabayQueryInput');
+    if (bgQueryInput && !bgQueryInput.value) bgQueryInput.value = initialBgQuery;
+    loadPixabayThumbs(initialBgQuery, false);
+
     const updateCustomQuote = () => {
-      const q = customQuoteInput.value || "Your custom quote here...";
-      const a = customAuthorInput.value || "Unknown";
-      posterStudioInstance.setQuote(q, a, "Custom");
+      const q = customQuoteInput.value || 'Your custom quote here...';
+      const a = customAuthorInput.value || 'Unknown';
+      posterStudioInstance.setQuote(q, a, activeCategory);
     };
-    customQuoteInput.addEventListener('input', updateCustomQuote);
-    customAuthorInput.addEventListener('input', updateCustomQuote);
-    
+    customQuoteInput.addEventListener('input', () => {
+      if (!initialCategory) activeCategory = 'Custom';
+      updateCustomQuote();
+    });
+    customAuthorInput.addEventListener('input', () => {
+      if (!initialCategory) activeCategory = 'Custom';
+      updateCustomQuote();
+    });
+
     // Quotes Presets
     const presetsSelect = document.getElementById('quotePresetsSelect');
     if (presetsSelect) {
@@ -1095,14 +1186,25 @@ function initPosterStudio() {
         const [text, author] = e.target.value.split('|');
         customQuoteInput.value = text;
         customAuthorInput.value = author;
+        activeCategory = 'Editorial';
         updateCustomQuote();
       });
     }
 
+    const seedFromCanvasIfEmpty = () => {
+      if (!customQuoteInput.value.trim() && posterStudioInstance && posterStudioInstance.quote) {
+        customQuoteInput.value = posterStudioInstance.quote.text || '';
+        if (!customAuthorInput.value.trim()) {
+          customAuthorInput.value = posterStudioInstance.quote.author || '';
+        }
+      }
+    };
+
     // Emojis
     document.querySelectorAll('.emoji-btn').forEach(btn => {
       btn.addEventListener('click', () => {
-        customQuoteInput.value += btn.dataset.emoji;
+        seedFromCanvasIfEmpty();
+        customQuoteInput.value = `${customQuoteInput.value} ${btn.dataset.emoji}`.trimStart();
         updateCustomQuote();
       });
     });
@@ -1110,19 +1212,22 @@ function initPosterStudio() {
     // Icons (Native Symbol Map)
     const iconMap = {
       'f004': '❤️', // Heart
-      'f005': '★', // Star
-      'f10d': '“', // Quote Left
-      'f10e': '”', // Quote Right
+      'f005': '★',  // Star
+      'f10d': '“',  // Quote Left
+      'f10e': '”',  // Quote Right
       'f02d': '📖', // Book
       'f0eb': '💡', // Lightbulb
       'f06d': '🔥', // Fire
-      'f18c': '🐛'  // Bug
+      'f185': '☀️', // Sun
+      'f18c': '🌿'  // Leaf
     };
-    
+
     document.querySelectorAll('.icon-btn').forEach(btn => {
       btn.addEventListener('click', () => {
         const symbol = iconMap[btn.dataset.icon] || '';
-        customQuoteInput.value += symbol;
+        if (!symbol) return;
+        seedFromCanvasIfEmpty();
+        customQuoteInput.value = `${customQuoteInput.value} ${symbol}`.trimStart();
         updateCustomQuote();
       });
     });
@@ -1135,14 +1240,14 @@ async function openPosterStudio(qObj) {
 
   posterStudioInstance.setQuote(qObj.quote, qObj.author, qObj.category);
 
-  // Fetch Pixabay thumbnails for this category
+  // Fetch thumbnails for this category
   const query = categoryImageMap[qObj.category] || qObj.category;
   document.getElementById('pixabayQueryInput').value = query;
-  loadPixabayThumbs(query);
+  loadPixabayThumbs(query, true);
 }
 
-// ─── Photo picker for Poster Studio (replaces Pixabay thumbnail loader) ───
-async function loadPixabayThumbs(query) {
+// ─── Photo picker for Poster Studio ───
+async function loadPixabayThumbs(query, autoApply = true) {
   const thumbsContainer = document.getElementById('pixabayThumbs');
   if (!thumbsContainer) return;
 
@@ -1151,7 +1256,7 @@ async function loadPixabayThumbs(query) {
       <div class="data-saver-notice" style="text-align:center; padding:1.5rem; color:var(--text-secondary); font-family:var(--font-sans);">
         <i class="fa-solid fa-leaf" style="color:var(--orange-600); font-size:1.75rem; margin-bottom:0.75rem; display:block;"></i>
         <p style="margin-bottom:0.75rem; font-size:0.9rem; font-weight:500;">Lite Mode is active. Photos are blocked to save internet data.</p>
-        <button class="cta-header-btn" id="btnDisableLiteMode" style="padding:0.4rem 0.8rem; font-size:0.8rem; margin:0 auto; display:block; border-radius:8px;">Disable Lite Mode</button>
+        <button type="button" class="cta-header-btn" id="btnDisableLiteMode" style="padding:0.4rem 0.8rem; font-size:0.8rem; margin:0 auto; display:block; border-radius:8px;">Disable Lite Mode</button>
       </div>
     `;
     const btn = document.getElementById('btnDisableLiteMode');
@@ -1166,22 +1271,38 @@ async function loadPixabayThumbs(query) {
       Loading beautiful photos…
     </div>`;
 
-  const photos = await fetchImages(query, 12);
+  const remotePhotos = await fetchImages(query, 9);
+  const localStudioPhotos = [
+    { id: 'warm-dusk', previewUrl: `${QB_ROOT}data/img/zen-backdrop-warm.webp`, url: `${QB_ROOT}data/img/zen-backdrop-warm.webp` },
+    { id: 'ambient-paper', previewUrl: `${QB_ROOT}data/img/zen-ambient-paper.webp`, url: `${QB_ROOT}data/img/zen-ambient-paper.webp` },
+    { id: 'craft-flatlay', previewUrl: `${QB_ROOT}data/img/poster-craft-flatlay.webp`, url: `${QB_ROOT}data/img/poster-craft-flatlay.webp` }
+  ];
+  const isUserSearch = thumbsContainer.dataset.searched === 'true';
+  // On explicit user searches, show matching remote photos first so search queries apply real results
+  const photos = isUserSearch ? [...remotePhotos, ...localStudioPhotos] : [...localStudioPhotos, ...remotePhotos];
 
   if (photos.length === 0) {
-    thumbsContainer.innerHTML = `<div class="pixabay-thumb-item" style="text-align:center; padding:1rem;">No photos found for "${query}"</div>`;
+    const safeQ = String(query || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    thumbsContainer.innerHTML = `<div class="pixabay-thumb-item" style="text-align:center; padding:1rem;">No photos found for "${safeQ}"</div>`;
     return;
   }
 
-  // Auto-apply first photo to canvas
-  posterStudioInstance.setBgImage(photos[0].url);
+  const shouldAutoApply = !document.body.classList.contains('poster-page-body') || (autoApply && isUserSearch);
+  if (shouldAutoApply) {
+    posterStudioInstance.setBgImage(photos[0].url);
+  }
+  thumbsContainer.dataset.searched = 'true';
 
-  // Build thumbnail grid
-  let thumbsHtml = '';
+  // Build thumbnail grid (include a "Paper" option to clear background image)
+  let thumbsHtml = `<button type="button" class="pixabay-thumb pixabay-thumb-clear ${!shouldAutoApply && !posterStudioInstance.bgImage ? 'active' : ''}" data-full="" title="Plain parchment (no photo)" aria-label="Plain parchment background">
+    <i class="fa-solid fa-ban"></i>
+    <span>Paper</span>
+  </button>`;
   photos.forEach((photo, idx) => {
+    const isActive = shouldAutoApply && idx === 0;
     thumbsHtml += `<img
       src="${photo.previewUrl}"
-      class="pixabay-thumb ${idx === 0 ? 'active' : ''}"
+      class="pixabay-thumb ${isActive ? 'active' : ''}"
       data-full="${photo.url}"
       alt="Photo ${photo.id}"
       loading="lazy"
@@ -1195,7 +1316,7 @@ async function loadPixabayThumbs(query) {
     thumb.addEventListener('click', () => {
       thumbsContainer.querySelectorAll('.pixabay-thumb').forEach(t => t.classList.remove('active'));
       thumb.classList.add('active');
-      posterStudioInstance.setBgImage(thumb.dataset.full);
+      posterStudioInstance.setBgImage(thumb.dataset.full || null);
     });
   });
 }
@@ -1210,7 +1331,7 @@ function openZenMode() {
         const textEl = card.querySelector('.card-quote-text');
         const authorEl = card.querySelector('.card-author');
         const catEl = card.querySelector('.quote-category-tag');
-        
+
         return {
           quote: textEl ? textEl.textContent.replace(/^"|"$/g, '').trim() : '',
           author: authorEl ? authorEl.textContent.replace(/^[—–-]\s*/, '').trim() : 'Unknown',
@@ -1273,7 +1394,7 @@ async function updateZenSlide() {
     const zenBgEl = document.getElementById('zenBgSlide');
     const applyZenFallback = () => {
       if (!zenBgEl) return;
-      zenBgEl.style.backgroundImage = 'linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #2d3561 100%)';
+      zenBgEl.style.backgroundImage = `url('${QB_ROOT}data/img/zen-backdrop-warm.webp'), linear-gradient(135deg, #211D1A 0%, #3E271E 60%, #8C3D1D 100%)`;
       zenBgEl.style.opacity = '1';
     };
     if (images.length > 0) {
@@ -1282,7 +1403,7 @@ async function updateZenSlide() {
     } else {
       applyZenFallback();
     }
-    
+
     if (content) content.classList.remove('fade-out');
     resetZenProgressBar();
   }, 400);
@@ -1406,6 +1527,7 @@ function setupEventListeners() {
     state.activeCategory = 'all';
     state.sortBy = 'popular';
     if (document.getElementById('searchInput')) document.getElementById('searchInput').value = '';
+    if (document.getElementById('clearSearchBtn')) document.getElementById('clearSearchBtn').classList.remove('active');
     if (document.getElementById('authorSelect')) document.getElementById('authorSelect').value = 'all';
     if (document.getElementById('sortSelect')) document.getElementById('sortSelect').value = 'popular';
     renderCategoryPills();
@@ -1469,7 +1591,8 @@ function setupEventListeners() {
   }
 
   on('zenBtnAudio', 'click', () => {
-    const q = state.filteredQuotes[state.zenCurrentIndex];
+    const list = state.filteredQuotes.length > 0 ? state.filteredQuotes : state.allQuotes;
+    const q = list[state.zenCurrentIndex] || list[0];
     if (q) speakQuote(q.quote, q.author);
   });
 
@@ -1488,56 +1611,10 @@ function setupEventListeners() {
   });
   on('heroBtnNext', 'click', () => selectHeroQuote());
 
-  // Poster Studio Controls
+  // Poster Studio Modal Close
   on('closePosterModal', 'click', () => {
     const modal = document.getElementById('posterModal');
     if (modal) modal.classList.add('hidden');
-  });
-
-  on('btnSearchPixabay', 'click', () => {
-    const input = document.getElementById('pixabayQueryInput');
-    if (input && input.value.trim()) loadPixabayThumbs(input.value.trim());
-  });
-
-  // Poster Presets
-  const overlayPresets = document.getElementById('overlayPresets');
-  if (overlayPresets) {
-    overlayPresets.querySelectorAll('.preset-chip').forEach(btn => {
-      btn.addEventListener('click', () => {
-        overlayPresets.querySelectorAll('.preset-chip').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        if (posterStudioInstance) posterStudioInstance.setOverlay(btn.dataset.overlay);
-      });
-    });
-  }
-
-  const fontPresets = document.getElementById('fontPresets');
-  if (fontPresets) {
-    fontPresets.querySelectorAll('.font-chip').forEach(btn => {
-      btn.addEventListener('click', () => {
-        fontPresets.querySelectorAll('.font-chip').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        if (posterStudioInstance) posterStudioInstance.setFont(btn.dataset.font);
-      });
-    });
-  }
-
-  const ratioSelector = document.getElementById('ratioSelector');
-  if (ratioSelector) {
-    ratioSelector.querySelectorAll('.ratio-chip').forEach(btn => {
-      btn.addEventListener('click', () => {
-        ratioSelector.querySelectorAll('.ratio-chip').forEach(b => b.classList.remove('active'));
-        btn.classList.add('active');
-        if (posterStudioInstance) posterStudioInstance.setRatio(btn.dataset.ratio);
-      });
-    });
-  }
-
-  on('btnDownloadPoster', 'click', () => {
-    if (posterStudioInstance) {
-      posterStudioInstance.downloadPNG('quotebook-poster.png');
-      showToast('Downloading quote poster!');
-    }
   });
 
   // Bookmarks Drawer Controls
@@ -1612,13 +1689,15 @@ function setupEventListeners() {
   const homeNavLinks = document.getElementById('homeNavLinks');
   if (mobileMenuToggle && homeNavLinks) {
     mobileMenuToggle.onclick = () => {
-      mobileMenuToggle.classList.toggle('active');
-      homeNavLinks.classList.toggle('active');
+      const open = homeNavLinks.classList.toggle('active');
+      mobileMenuToggle.classList.toggle('active', open);
+      mobileMenuToggle.setAttribute('aria-expanded', String(open));
     };
-    homeNavLinks.querySelectorAll('.nav-link').forEach(link => {
+    homeNavLinks.querySelectorAll('.nav-link, .mobile-only-cta').forEach(link => {
       link.onclick = () => {
         mobileMenuToggle.classList.remove('active');
         homeNavLinks.classList.remove('active');
+        mobileMenuToggle.setAttribute('aria-expanded', 'false');
       };
     });
   }
@@ -1626,7 +1705,7 @@ function setupEventListeners() {
   // Mobile Drawer Toggle Event Listener (Quotes Page)
   const quotesMenuToggle = document.getElementById('quotesMenuToggle');
   const quotesMobileDrawer = document.getElementById('quotesMobileDrawer');
-  
+
   function closeQuotesMobileMenu() {
     if (!quotesMenuToggle || !quotesMobileDrawer) return;
     quotesMenuToggle.setAttribute('aria-expanded', 'false');
@@ -1663,7 +1742,7 @@ function setupEventListeners() {
   // Mobile Drawer Search Logic
   const drawerSearchInput = document.getElementById('drawerSearchInput');
   const drawerSearchSubmit = document.getElementById('drawerSearchSubmit');
-  
+
   const executeDrawerSearch = () => {
     if (!drawerSearchInput) return;
     const val = drawerSearchInput.value.trim();
@@ -1716,10 +1795,10 @@ function updateDataSaverButtonUI() {
 function toggleDataSaverMode() {
   state.dataSaver = !state.dataSaver;
   localStorage.setItem('dataSaverEnabled', state.dataSaver);
-  
+
   if (state.dataSaver) {
     document.body.classList.add('data-saver-active');
-    
+
     // Clear backdrops in DOM immediately to stop showing images
     const heroBg = document.getElementById('heroBackdrop');
     if (heroBg) {
@@ -1742,7 +1821,7 @@ function toggleDataSaverMode() {
     showToast('Lite Mode active. Data saving enabled.');
   } else {
     document.body.classList.remove('data-saver-active');
-    
+
     // Reload backgrounds
     if (state.heroQuote) {
       selectHeroQuote(state.heroQuote);
@@ -1750,24 +1829,34 @@ function toggleDataSaverMode() {
     updateHomeDeviceQuote();
     showToast('Lite Mode disabled. Photos enabled.');
   }
-  
+
   updateDataSaverButtonUI();
-  
-  // Reload Poster Studio list if it's currently open
+
+  // Reload Poster Studio list if it's currently open (modal or standalone poster page)
   const modal = document.getElementById('posterModal');
-  if (modal && !modal.classList.contains('hidden')) {
+  const isPosterPageOpen = document.body.classList.contains('poster-page-body');
+  if ((modal && !modal.classList.contains('hidden')) || isPosterPageOpen) {
     const input = document.getElementById('pixabayQueryInput');
-    if (input) loadPixabayThumbs(input.value || 'nature');
+    if (input) loadPixabayThumbs(input.value || 'calm warm nature', false);
   }
 }
 
 // 12. Helper Toast Notification
 function showToast(message) {
-  const container = document.getElementById('toastContainer');
-  if (!container) return;
+  let container = document.getElementById('toastContainer');
+  if (!container) {
+    container = document.createElement('div');
+    container.id = 'toastContainer';
+    container.className = 'toast-container';
+    document.body.appendChild(container);
+  }
   const toast = document.createElement('div');
   toast.className = 'toast-msg';
-  toast.innerHTML = `<i class="fa-solid fa-circle-check"></i> ${message}`;
+  const icon = document.createElement('i');
+  icon.className = 'fa-solid fa-circle-check';
+  const textNode = document.createTextNode(' ' + String(message || ''));
+  toast.appendChild(icon);
+  toast.appendChild(textNode);
   container.appendChild(toast);
 
   setTimeout(() => {
@@ -1827,33 +1916,9 @@ function initScrollReveal() {
   });
 }
 
-// 15. Dynamic Marquee Categories Ticker Sourced from Live Data
+// 15. Replaced marquee ticker with static Ink ruled shelf (no-op preserved for callers)
 function updateDynamicMarquee() {
-  const track = document.querySelector('.marquee-track');
-  if (!track) return;
-  
-  const categories = Object.keys(state.categoriesMap);
-  if (categories.length === 0) return;
-  
-  let marqueeHtml = '';
-  // Repeat list twice for seamless infinite scrolling loop
-  for (let loop = 0; loop < 2; loop++) {
-    categories.forEach(cat => {
-      const count = state.categoriesMap[cat].count || state.categoriesMap[cat].quotes.length;
-      let icon = 'fa-solid fa-quote-left';
-      if (cat.includes('Wisdom') || cat.includes('Mind')) icon = 'fa-solid fa-brain';
-      else if (cat.includes('Books') || cat.includes('Reading')) icon = 'fa-solid fa-book-open';
-      else if (cat.includes('Love') || cat.includes('Relationships')) icon = 'fa-solid fa-heart';
-      else if (cat.includes('Motivation') || cat.includes('Inspiration')) icon = 'fa-solid fa-fire';
-      else if (cat.includes('Philosophy') || cat.includes('Thinking')) icon = 'fa-solid fa-landmark';
-      else if (cat.includes('Art') || cat.includes('Music') || cat.includes('Creativity')) icon = 'fa-solid fa-palette';
-      else if (cat.includes('Nature') || cat.includes('Environment')) icon = 'fa-solid fa-leaf';
-      else if (cat.includes('Science') || cat.includes('Discovery')) icon = 'fa-solid fa-atom';
-      
-      marqueeHtml += `<span><i class="${icon}"></i> ${cat} (${count})</span>`;
-    });
-  }
-  track.innerHTML = marqueeHtml;
+  return;
 }
 
 // 16. Dynamic SEO & Social Metadata Updates with JSON-LD Schema Integration
@@ -1875,8 +1940,8 @@ function updateSEO(pageTitle, pageDesc, categoryName = null) {
     document.head.appendChild(canonical);
   }
   const currentUrl = window.location.origin + window.location.pathname;
-  canonical.href = categoryName 
-    ? `${currentUrl}?category=${encodeURIComponent(categoryName)}` 
+  canonical.href = categoryName
+    ? `${currentUrl}?category=${encodeURIComponent(categoryName)}`
     : currentUrl;
 
   // Open Graph and Twitter Card tags
@@ -1927,7 +1992,7 @@ function updateSEO(pageTitle, pageDesc, categoryName = null) {
       "@type": "SearchAction",
       "target": {
         "@type": "EntryPoint",
-        "urlTemplate": `${window.location.origin}/quotes?search={search_term_string}`
+        "urlTemplate": `${window.location.origin}/quotes.html?search={search_term_string}`
       },
       "query-input": "required name=search_term_string"
     };
@@ -1945,7 +2010,7 @@ function updateSEO(pageTitle, pageDesc, categoryName = null) {
           "@type": "ListItem",
           "position": 2,
           "name": "Explore",
-          "item": `${window.location.origin}/quotes`
+          "item": `${window.location.origin}/quotes.html`
         },
         {
           "@type": "ListItem",
@@ -1960,8 +2025,31 @@ function updateSEO(pageTitle, pageDesc, categoryName = null) {
   schemaScript.textContent = JSON.stringify(schemaData, null, 2);
 }
 
-// 17. Progressive Enhancement Binder for Statically Rendered Quotes on pSEO Pages
+// 17. Progressive Enhancement Binder for Statically Rendered Quotes & Daily Archives on pSEO Pages
 function bindStaticCardListeners() {
+  // Bind Quote-of-the-Day hero actions across 214 daily archive pages
+  document.querySelectorAll('.today-quote-actions').forEach(actionsWrap => {
+    const copyBtn = actionsWrap.querySelector('.btn-copy');
+    const speakBtn = actionsWrap.querySelector('.btn-speak');
+    const posterLink = actionsWrap.querySelector('.btn-poster');
+
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        copyToClipboard(copyBtn.dataset.quote || '', copyBtn.dataset.author || 'Unknown');
+      });
+    }
+    if (speakBtn) {
+      speakBtn.addEventListener('click', () => {
+        speakQuote(speakBtn.dataset.quote || '', speakBtn.dataset.author || 'Unknown');
+      });
+    }
+    if (posterLink && posterLink.tagName === 'A' && copyBtn) {
+      const q = copyBtn.dataset.quote || '';
+      const a = copyBtn.dataset.author || 'Unknown';
+      posterLink.href = `${QB_ROOT}poster.html?quote=${encodeURIComponent(q)}&author=${encodeURIComponent(a)}&category=Daily`;
+    }
+  });
+
   const staticCards = document.querySelectorAll('.quotes-grid .quote-card');
   if (staticCards.length === 0) return;
 
@@ -1969,11 +2057,11 @@ function bindStaticCardListeners() {
     const textEl = card.querySelector('.card-quote-text');
     const authorEl = card.querySelector('.card-author');
     const catEl = card.querySelector('.quote-category-tag');
-    
+
     const quoteText = textEl ? textEl.textContent.replace(/^"|"$/g, '') : '';
     const quoteAuthor = authorEl ? authorEl.textContent.replace(/^[—–-]\s*/, '') : 'Unknown';
     const quoteCat = catEl ? catEl.textContent : 'General';
-    
+
     const quoteObj = {
       quote: quoteText,
       author: quoteAuthor,
@@ -2042,7 +2130,7 @@ async function loadAuthorProfile(authorName, container) {
     }
 
     const data = await response.json();
-    
+
     // Check if it's a disambiguation page or missing extract
     if (data.type === 'disambiguation' || !data.extract) {
       container.style.display = 'none';
@@ -2053,7 +2141,7 @@ async function loadAuthorProfile(authorName, container) {
     // URL-encoded SVG to avoid breaking HTML attributes with quotes
     const defaultAvatar = 'data:image/svg+xml;utf8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%25238C8079%22%3E%3Cpath%20d%3D%22M12%202C6.48%202%202%206.48%202%2012s4.48%2010%2010%2010%2010-4.48%2010-10S17.52%202%2012%202zm0%203c1.66%200%203%201.34%203%203s-1.34%203-3%203-3-1.34-3-3%201.34-3%203-3zm0%2014.2c-2.5%200-4.71-1.28-6-3.22.03-1.99%204-3.08%206-3.08%201.99%200%205.97%201.09%206%203.08-1.29%201.94-3.5%203.22-6%203.22z%22%2F%3E%3C%2Fsvg%3E';
     const imgSrc = data.thumbnail ? data.thumbnail.source : defaultAvatar;
-    
+
     container.classList.remove('skeleton');
     container.innerHTML = `
       <div class="author-avatar">
@@ -2080,7 +2168,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const storyBarContainer = document.getElementById('storyBarContainer');
   const storyBarWrapper = document.getElementById('storyBarWrapper');
   const storyModal = document.getElementById('storyViewerModal');
-  
+
   if (!storyBarContainer || !storyBarWrapper || !storyModal) return;
 
   // Wait for state.allQuotes to populate
@@ -2118,7 +2206,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
 
     storyAuthors = [];
-    
+
     for (let author of topAuthors) {
       if (storyAuthors.length >= 20) break; // Limit to 20 stories
 
@@ -2129,7 +2217,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const res = await fetch(`https://en.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(queryName)}`);
         if (!res.ok) continue;
         const data = await res.json();
-        
+
         if (data.thumbnail && data.thumbnail.source) {
           storyAuthors.push({
             originalName: author,
@@ -2138,13 +2226,13 @@ document.addEventListener('DOMContentLoaded', () => {
             imgSrc: data.thumbnail.source
           });
         }
-      } catch (e) {}
+      } catch (e) { }
     }
 
     if (storyAuthors.length === 0) return;
-    
+
     storyBarContainer.style.display = 'block';
-    
+
     // Render the rings
     storyAuthors.forEach((authorData, index) => {
       const el = document.createElement('div');
@@ -2162,7 +2250,7 @@ document.addEventListener('DOMContentLoaded', () => {
     // Hook up scroll buttons
     const btnLeft = document.getElementById('storyScrollLeft');
     const btnRight = document.getElementById('storyScrollRight');
-    
+
     if (btnLeft && btnRight) {
       btnLeft.addEventListener('click', () => {
         storyBarWrapper.scrollBy({ left: -200, behavior: 'smooth' });
@@ -2178,7 +2266,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const authorData = storyAuthors[currentStoryAuthorIndex];
     const author = authorData.originalName;
     let cleanAuthor = authorData.cleanName;
-    
+
     // Mark as viewed
     storyBarWrapper.children[currentStoryAuthorIndex].classList.add('viewed');
 
@@ -2187,23 +2275,23 @@ document.addEventListener('DOMContentLoaded', () => {
     // Shuffle
     allAuthorQuotes.sort(() => 0.5 - Math.random());
     authorQuotes = allAuthorQuotes.slice(0, 3);
-    
+
     currentSlideIndex = 0;
-    
+
     storyModal.classList.remove('hidden');
     document.body.style.overflow = 'hidden';
-    
+
     // Set Header
     document.getElementById('storyHeaderName').textContent = cleanAuthor;
     document.getElementById('storyHeaderAvatar').src = document.getElementById(`storyAvatar-${currentStoryAuthorIndex}`).src;
-    
+
     renderSlide();
   }
 
   function renderSlide() {
     const progressContainer = document.getElementById('storyProgressContainer');
     progressContainer.innerHTML = '';
-    
+
     // Create 4 segments
     for (let i = 0; i < 4; i++) {
       const segment = document.createElement('div');
@@ -2215,7 +2303,7 @@ document.addEventListener('DOMContentLoaded', () => {
       segment.appendChild(fill);
       progressContainer.appendChild(segment);
     }
-    
+
     const contentBox = document.getElementById('storyContent');
     const ctaBox = document.getElementById('storyCtaContent');
     const quoteText = document.getElementById('storyQuoteText');
@@ -2226,7 +2314,7 @@ document.addEventListener('DOMContentLoaded', () => {
       // Show Quote
       contentBox.classList.remove('hidden');
       ctaBox.classList.add('hidden');
-      
+
       if (authorQuotes[currentSlideIndex]) {
         quoteText.textContent = `"${authorQuotes[currentSlideIndex].quote}"`;
       }
@@ -2235,15 +2323,15 @@ document.addEventListener('DOMContentLoaded', () => {
       contentBox.classList.add('hidden');
       ctaBox.classList.remove('hidden');
       ctaAuthor.textContent = storyAuthors[currentStoryAuthorIndex].cleanName;
-      
+
       // Generate URL slug for the button
       let slug = storyAuthors[currentStoryAuthorIndex].cleanName.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-      ctaBtn.href = `authors/${slug}.html`;
+      ctaBtn.href = `${QB_ROOT}authors/${slug}.html`;
     }
 
     // Start Timer
     clearTimeout(slideTimer);
-    
+
     // Trigger animation next frame
     requestAnimationFrame(() => {
       const activeFill = document.getElementById(`storyProgressFill-${currentSlideIndex}`);
@@ -2251,7 +2339,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Reset without transition first to ensure it's at 0
         activeFill.style.transition = 'none';
         activeFill.style.width = '0%';
-        
+
         requestAnimationFrame(() => {
           activeFill.style.transition = `width ${slideDuration}ms linear`;
           activeFill.style.width = '100%';
@@ -2308,53 +2396,53 @@ document.addEventListener('DOMContentLoaded', () => {
    directly to that collection page.
    ========================================================================== */
 (function initPageSuggestions() {
-  const searchInput       = document.getElementById('searchInput');
-  const dropdown          = document.getElementById('pageSuggestionsDropdown');
-  const list              = document.getElementById('suggestionsList');
-  const countEl           = document.getElementById('suggestionsCount');
+  const searchInput = document.getElementById('searchInput');
+  const dropdown = document.getElementById('pageSuggestionsDropdown');
+  const list = document.getElementById('suggestionsList');
+  const countEl = document.getElementById('suggestionsCount');
 
-  const drawerInput       = document.getElementById('drawerSearchInput');
-  const drawerDropdown    = document.getElementById('drawerSuggestionsDropdown');
-  const drawerList        = document.getElementById('drawerSuggestionsList');
-  const drawerCountEl     = document.getElementById('drawerSuggestionsCount');
+  const drawerInput = document.getElementById('drawerSearchInput');
+  const drawerDropdown = document.getElementById('drawerSuggestionsDropdown');
+  const drawerList = document.getElementById('drawerSuggestionsList');
+  const drawerCountEl = document.getElementById('drawerSuggestionsCount');
 
   if (!searchInput && !drawerInput) return;
 
   const CAT_META = {
-    'anniversary':               { label: 'Anniversary',          icon: 'fa-solid fa-cake-candles' },
-    'attitude-savage':           { label: 'Attitude & Savage',    icon: 'fa-solid fa-fire' },
-    'birthday':                  { label: 'Birthday',             icon: 'fa-solid fa-gift' },
-    'breakup-heartbreak':        { label: 'Breakup',              icon: 'fa-solid fa-heart-crack' },
-    'congratulations':           { label: 'Congratulations',      icon: 'fa-solid fa-trophy' },
-    'daily-affirmations':        { label: 'Affirmations',         icon: 'fa-solid fa-sun' },
-    'encouragement':             { label: 'Encouragement',        icon: 'fa-solid fa-hands-holding' },
-    'family-bonds':              { label: 'Family',               icon: 'fa-solid fa-people-roof' },
-    'fitness-workout':           { label: 'Fitness',              icon: 'fa-solid fa-dumbbell' },
-    'food-cooking':              { label: 'Food & Cooking',       icon: 'fa-solid fa-utensils' },
-    'friendship':                { label: 'Friendship',           icon: 'fa-solid fa-people-arrows' },
-    'funny':                     { label: 'Funny',                icon: 'fa-solid fa-face-laugh-squint' },
-    'good-morning':              { label: 'Good Morning',         icon: 'fa-solid fa-mug-hot' },
-    'good-night':                { label: 'Good Night',           icon: 'fa-solid fa-moon' },
-    'graduation':                { label: 'Graduation',           icon: 'fa-solid fa-graduation-cap' },
-    'instagram-captions':        { label: 'Instagram Captions',   icon: 'fa-brands fa-instagram' },
-    'leadership-business':       { label: 'Leadership',           icon: 'fa-solid fa-crown' },
-    'linkedin-professional':     { label: 'LinkedIn / Pro',       icon: 'fa-brands fa-linkedin' },
-    'love':                      { label: 'Love',                 icon: 'fa-solid fa-heart' },
-    'mental-health':             { label: 'Mental Health',        icon: 'fa-solid fa-brain' },
-    'motivation-hustle':         { label: 'Motivation',           icon: 'fa-solid fa-bolt-lightning' },
-    'nature-travel':             { label: 'Nature & Travel',      icon: 'fa-solid fa-tree' },
-    'new-year':                  { label: 'New Year',             icon: 'fa-solid fa-champagne-glasses' },
-    'sad-emotional':             { label: 'Sad & Emotional',      icon: 'fa-solid fa-cloud-rain' },
-    'self-growth-mental-health': { label: 'Self Growth',          icon: 'fa-solid fa-seedling' },
-    'success-career':            { label: 'Success & Career',     icon: 'fa-solid fa-rocket' },
-    'sympathy':                  { label: 'Sympathy',             icon: 'fa-solid fa-dove' },
-    'thank-you':                 { label: 'Thank You',            icon: 'fa-regular fa-heart' },
-    'tiktok-reels-quotes':       { label: 'TikTok / Reels',       icon: 'fa-brands fa-tiktok' },
-    'travel-adventure':          { label: 'Travel & Adventure',   icon: 'fa-solid fa-compass' },
-    'wedding':                   { label: 'Wedding',              icon: 'fa-solid fa-ring' },
-    'whatsapp-status':           { label: 'WhatsApp Status',      icon: 'fa-brands fa-whatsapp' },
-    'writing-literature':        { label: 'Writing & Literature', icon: 'fa-solid fa-feather-pointed' },
-    'author':                    { label: 'Author',               icon: 'fa-solid fa-user-pen' },
+    'anniversary': { label: 'Anniversary', icon: 'fa-solid fa-cake-candles' },
+    'attitude-savage': { label: 'Attitude & Savage', icon: 'fa-solid fa-fire' },
+    'birthday': { label: 'Birthday', icon: 'fa-solid fa-gift' },
+    'breakup-heartbreak': { label: 'Breakup', icon: 'fa-solid fa-heart-crack' },
+    'congratulations': { label: 'Congratulations', icon: 'fa-solid fa-trophy' },
+    'daily-affirmations': { label: 'Affirmations', icon: 'fa-solid fa-sun' },
+    'encouragement': { label: 'Encouragement', icon: 'fa-solid fa-hands-holding' },
+    'family-bonds': { label: 'Family', icon: 'fa-solid fa-people-roof' },
+    'fitness-workout': { label: 'Fitness', icon: 'fa-solid fa-dumbbell' },
+    'food-cooking': { label: 'Food & Cooking', icon: 'fa-solid fa-utensils' },
+    'friendship': { label: 'Friendship', icon: 'fa-solid fa-people-arrows' },
+    'funny': { label: 'Funny', icon: 'fa-solid fa-face-laugh-squint' },
+    'good-morning': { label: 'Good Morning', icon: 'fa-solid fa-mug-hot' },
+    'good-night': { label: 'Good Night', icon: 'fa-solid fa-moon' },
+    'graduation': { label: 'Graduation', icon: 'fa-solid fa-graduation-cap' },
+    'instagram-captions': { label: 'Instagram Captions', icon: 'fa-brands fa-instagram' },
+    'leadership-business': { label: 'Leadership', icon: 'fa-solid fa-crown' },
+    'linkedin-professional': { label: 'LinkedIn / Pro', icon: 'fa-brands fa-linkedin' },
+    'love': { label: 'Love', icon: 'fa-solid fa-heart' },
+    'mental-health': { label: 'Mental Health', icon: 'fa-solid fa-brain' },
+    'motivation-hustle': { label: 'Motivation', icon: 'fa-solid fa-bolt-lightning' },
+    'nature-travel': { label: 'Nature & Travel', icon: 'fa-solid fa-tree' },
+    'new-year': { label: 'New Year', icon: 'fa-solid fa-champagne-glasses' },
+    'sad-emotional': { label: 'Sad & Emotional', icon: 'fa-solid fa-cloud-rain' },
+    'self-growth-mental-health': { label: 'Self Growth', icon: 'fa-solid fa-seedling' },
+    'success-career': { label: 'Success & Career', icon: 'fa-solid fa-rocket' },
+    'sympathy': { label: 'Sympathy', icon: 'fa-solid fa-dove' },
+    'thank-you': { label: 'Thank You', icon: 'fa-regular fa-heart' },
+    'tiktok-reels-quotes': { label: 'TikTok / Reels', icon: 'fa-brands fa-tiktok' },
+    'travel-adventure': { label: 'Travel & Adventure', icon: 'fa-solid fa-compass' },
+    'wedding': { label: 'Wedding', icon: 'fa-solid fa-ring' },
+    'whatsapp-status': { label: 'WhatsApp Status', icon: 'fa-brands fa-whatsapp' },
+    'writing-literature': { label: 'Writing & Literature', icon: 'fa-solid fa-feather-pointed' },
+    'author': { label: 'Author', icon: 'fa-solid fa-user-pen' },
   };
   const DEFAULT_ICON = 'fa-solid fa-quote-left';
 
@@ -2364,7 +2452,7 @@ document.addEventListener('DOMContentLoaded', () => {
   async function ensureIndexLoaded() {
     if (searchIndex) return;
     try {
-      const res = await fetch('data/search-index.json');
+      const res = await fetch(`${QB_ROOT}data/search-index.json`);
       if (!res.ok) throw new Error('not found');
       searchIndex = await res.json();
     } catch (e) {
@@ -2373,10 +2461,15 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+
   function highlight(text, query) {
-    if (!query) return text;
-    const safe = query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    return text.replace(new RegExp(`(${safe})`, 'gi'), '<mark>$1</mark>');
+    const safeText = escapeHtml(text);
+    if (!query) return safeText;
+    const safe = escapeHtml(query).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    return safeText.replace(new RegExp(`(${safe})`, 'gi'), '<mark>$1</mark>');
   }
 
   function matchesQuery(item, query) {
@@ -2397,15 +2490,16 @@ document.addEventListener('DOMContentLoaded', () => {
     if (matches.length === 0) {
       targetList.innerHTML = `<div class="suggestions-no-results">
         <i class="fa-solid fa-face-sad-tear"></i>
-        No collections found for "<strong>${query}</strong>"
+        No collections found for "<strong>${escapeHtml(query)}</strong>"
       </div>`;
     } else {
       const catMeta = item => CAT_META[item.category] || { label: item.category.replace(/-/g, ' '), icon: DEFAULT_ICON };
       targetList.innerHTML = matches.map((item, i) => {
         const meta = catMeta(item);
         const safeTitle = highlight(item.title, query);
+        const targetHref = item.path.startsWith('/') ? item.path : `${QB_ROOT}${item.path}`;
         return `<li>
-          <a class="suggestion-item" href="${item.path}" data-idx="${i}" role="option" aria-selected="false">
+          <a class="suggestion-item" href="${targetHref}" data-idx="${i}" role="option" aria-selected="false">
             <div class="suggestion-icon"><i class="${meta.icon}"></i></div>
             <div class="suggestion-text">
               <div class="suggestion-title">${safeTitle}</div>
@@ -2460,9 +2554,9 @@ document.addEventListener('DOMContentLoaded', () => {
     searchInput.addEventListener('keydown', (e) => {
       const visible = dropdown.classList.contains('visible');
       if (!visible) return;
-      if (e.key === 'ArrowDown')  { e.preventDefault(); navigateKeyboard(+1, list); }
-      if (e.key === 'ArrowUp')    { e.preventDefault(); navigateKeyboard(-1, list); }
-      if (e.key === 'Escape')     { hideSuggestions(); }
+      if (e.key === 'ArrowDown') { e.preventDefault(); navigateKeyboard(+1, list); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); navigateKeyboard(-1, list); }
+      if (e.key === 'Escape') { hideSuggestions(); }
       if (e.key === 'Enter') {
         const active = list.querySelector('.keyboard-active');
         if (active) { e.preventDefault(); window.location.href = active.getAttribute('href'); }
@@ -2485,9 +2579,9 @@ document.addEventListener('DOMContentLoaded', () => {
     drawerInput.addEventListener('keydown', (e) => {
       const visible = drawerDropdown.classList.contains('visible');
       if (!visible) return;
-      if (e.key === 'ArrowDown')  { e.preventDefault(); navigateKeyboard(+1, drawerList); }
-      if (e.key === 'ArrowUp')    { e.preventDefault(); navigateKeyboard(-1, drawerList); }
-      if (e.key === 'Escape')     { hideSuggestions(); }
+      if (e.key === 'ArrowDown') { e.preventDefault(); navigateKeyboard(+1, drawerList); }
+      if (e.key === 'ArrowUp') { e.preventDefault(); navigateKeyboard(-1, drawerList); }
+      if (e.key === 'Escape') { hideSuggestions(); }
       if (e.key === 'Enter') {
         const active = drawerList.querySelector('.keyboard-active');
         if (active) { e.preventDefault(); window.location.href = active.getAttribute('href'); }
@@ -2497,9 +2591,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   document.addEventListener('click', (e) => {
     if (!e.target.closest('#searchWrapper') &&
-        !e.target.closest('#pageSuggestionsDropdown') &&
-        !e.target.closest('#drawerSearchWrapper') &&
-        !e.target.closest('#drawerSuggestionsDropdown')) {
+      !e.target.closest('#pageSuggestionsDropdown') &&
+      !e.target.closest('#drawerSearchWrapper') &&
+      !e.target.closest('#drawerSuggestionsDropdown')) {
       hideSuggestions();
     }
   });

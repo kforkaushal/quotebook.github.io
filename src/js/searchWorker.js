@@ -21,7 +21,8 @@ self.onmessage = async function(e) {
       
       const promises = batch.map(async (fileUrl) => {
         try {
-          const res = await fetch('../../' + fileUrl);
+          const cleanPath = fileUrl.replace(/^\/+/, '');
+          const res = await fetch('../../' + cleanPath);
           if (!res.ok) return [];
           
           const data = await res.json();

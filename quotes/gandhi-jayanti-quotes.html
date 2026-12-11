@@ -16,7 +16,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="../src/css/style.css">
 
@@ -101,56 +101,56 @@
   <style>
     .article-wrap { max-width: 1100px; margin: 0 auto; padding: 2.5rem 1.5rem 5rem; }
     .article-hero { text-align: center; margin-bottom: 3.5rem; }
-    .badge-event { display: inline-flex; align-items: center; gap: 0.5rem; background: #fff7ed; color: #c2410c; border: 1px solid #fed7aa; padding: 0.4rem 1.15rem; border-radius: var(--radius-pill); font-size: 0.85rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 1.25rem; }
-    .article-title { font-family: var(--font-serif); font-size: clamp(2.2rem, 5.5vw, 3.6rem); color: var(--text-primary); margin-bottom: 1rem; font-weight: 700; line-height: 1.15; }
+    .badge-event { display: inline-flex; align-items: center; gap: var(--space-xs); background: var(--color-accent-soft); color: var(--color-accent-soft-ink); border: 1px solid var(--color-accent-soft); padding: 0.4rem 1.15rem; border-radius: var(--radius-pill); font-size: 0.85rem; font-weight: 700; text-transform: none; letter-spacing: 0; margin-bottom: 1.25rem; }
+    .article-title { font-family: var(--font-serif); font-size: clamp(2.2rem, 5.5vw, 3.6rem); color: var(--text-primary); margin-bottom: var(--space-md); font-weight: 700; line-height: 1.15; }
     .article-sub { font-family: var(--font-sans); color: var(--text-secondary); max-width: 720px; margin: 0 auto 2rem; font-size: 1.15rem; line-height: 1.65; }
 
-    .quick-toc { background: var(--surface-card); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 1.5rem 1.75rem; margin-bottom: 3.5rem; }
-    .toc-title { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 700; margin-bottom: 1rem; color: var(--text-primary); display: flex; align-items: center; gap: 0.5rem; }
+    .quick-toc { background: var(--surface-card); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: var(--space-lg) 1.75rem; margin-bottom: 3.5rem; }
+    .toc-title { font-family: var(--font-serif); font-size: 1.25rem; font-weight: 700; margin-bottom: var(--space-md); color: var(--text-primary); display: flex; align-items: center; gap: var(--space-xs); }
     .toc-grid { display: flex; flex-wrap: wrap; gap: 0.6rem; }
-    .toc-chip { display: inline-flex; align-items: center; padding: 0.5rem 1rem; background: var(--paper-100); border: 1px solid var(--border-light); border-radius: var(--radius-pill); font-size: 0.9rem; color: var(--text-secondary); text-decoration: none; transition: all var(--transition-fast); }
-    .toc-chip:hover { background: var(--accent-primary); color: #fff; border-color: var(--accent-primary); transform: translateY(-2px); }
+    .toc-chip { display: inline-flex; align-items: center; padding: var(--space-xs) var(--space-md); background: var(--paper-100); border: 1px solid var(--border-light); border-radius: var(--radius-pill); font-size: 0.9rem; color: var(--text-secondary); text-decoration: none; transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast); }
+    .toc-chip:hover { background: var(--accent-primary); color: var(--color-paper); border-color: var(--accent-primary); transform: translateY(-2px); }
 
-    .topic-section { margin-bottom: 4rem; scroll-margin-top: 6rem; }
-    .topic-sec-header { margin-bottom: 1.75rem; border-left: 4px solid var(--accent-primary); padding-left: 1.25rem; }
+    .topic-section { margin-bottom: var(--space-2xl); scroll-margin-top: 6rem; }
+    .topic-sec-header { margin-bottom: 1.75rem;  padding-left: 1.25rem; }
     .topic-sec-title { font-family: var(--font-serif); font-size: 1.85rem; font-weight: 700; color: var(--text-primary); margin-bottom: 0.4rem; }
     .topic-sec-desc { font-family: var(--font-sans); color: var(--text-secondary); font-size: 0.98rem; line-height: 1.5; margin: 0; }
 
-    .gandhi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.5rem; }
+    .gandhi-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: var(--space-lg); }
     .gandhi-card { background: var(--surface-card); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 1.75rem; display: flex; flex-direction: column; justify-content: space-between; gap: 1.25rem; position: relative; transition: transform var(--transition-smooth), box-shadow var(--transition-smooth), border-color var(--transition-smooth); }
     .gandhi-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--accent-primary); }
     .card-quote-mark { font-size: 1.75rem; color: var(--accent-primary); opacity: 0.35; line-height: 1; }
     .gandhi-quote-text { font-family: var(--font-serif); font-size: 1.25rem; line-height: 1.5; color: var(--text-primary); margin: 0; font-style: italic; }
 
-    .card-bottom { display: flex; flex-direction: column; gap: 0.85rem; border-top: 1px solid var(--border-light); pt-3; padding-top: 0.85rem; }
+    .card-bottom { display: flex; flex-direction: column; gap: 0.85rem; border-top: 1px solid var(--border-light); padding-top: 0.85rem; }
     .tags-row { display: flex; flex-wrap: wrap; gap: 0.4rem; }
     .q-tag { font-size: 0.75rem; color: var(--text-muted); font-weight: 500; background: var(--paper-100); padding: 0.2rem 0.6rem; border-radius: var(--radius-pill); }
     .card-actions { display: flex; align-items: center; justify-content: flex-end; gap: 0.6rem; }
-    .action-btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.9rem; border-radius: var(--radius-pill); font-size: 0.82rem; font-weight: 600; cursor: pointer; text-decoration: none; border: 1px solid var(--border-light); background: var(--surface-card); color: var(--text-secondary); transition: all var(--transition-fast); }
-    .action-btn:hover { background: var(--accent-primary); color: #fff; border-color: var(--accent-primary); }
+    .action-btn { display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.45rem 0.9rem; border-radius: var(--radius-pill); font-size: 0.82rem; font-weight: 600; cursor: pointer; text-decoration: none; border: 1px solid var(--border-light); background: var(--surface-card); color: var(--text-secondary); transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast); }
+    .action-btn:hover { background: var(--accent-primary); color: var(--color-paper); border-color: var(--accent-primary); }
 
-    .author-spotlight { background: linear-gradient(135deg, #fff7ed, #ffedd5); border: 1px solid #fed7aa; border-radius: var(--radius-lg); padding: 2.25rem; margin: 4rem 0; display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
-    .spotlight-avatar { width: 80px; height: 80px; border-radius: 50%; background: #ea580c; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 700; flex-shrink: 0; }
+    .author-spotlight { background: linear-gradient(135deg, var(--color-paper-2), var(--color-accent-soft)); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 2.25rem; margin: 4rem 0; display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
+    .spotlight-avatar { width: 80px; height: 80px; border-radius: 50%; background: var(--color-accent); color: var(--color-paper); display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 700; flex-shrink: 0; }
     .spotlight-info { flex: 1; min-width: 260px; }
-    .spotlight-title { font-family: var(--font-serif); font-size: 1.6rem; margin-bottom: 0.5rem; color: #7c2d12; font-weight: 700; }
-    .spotlight-text { font-size: 0.98rem; color: #9a3412; line-height: 1.6; margin-bottom: 1rem; }
-    .spotlight-link { display: inline-flex; align-items: center; gap: 0.5rem; background: #c2410c; color: #fff; font-weight: 600; font-size: 0.9rem; padding: 0.65rem 1.4rem; border-radius: var(--radius-pill); text-decoration: none; transition: transform var(--transition-fast); }
+    .spotlight-title { font-family: var(--font-serif); font-size: 1.6rem; margin-bottom: var(--space-xs); color: var(--text-primary); font-weight: 700; }
+    .spotlight-text { font-size: 0.98rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: var(--space-md); }
+    .spotlight-link { display: inline-flex; align-items: center; gap: var(--space-xs); background: var(--color-accent); color: var(--color-paper); font-weight: 600; font-size: 0.9rem; padding: 0.65rem 1.4rem; border-radius: var(--radius-pill); text-decoration: none; transition: transform var(--transition-fast); }
     .spotlight-link:hover { transform: scale(1.04); }
 
     .faq-section { margin-top: 4.5rem; border-top: 1px solid var(--border-light); padding-top: 3.5rem; }
-    .faq-title { font-family: var(--font-serif); font-size: 2.2rem; font-weight: 700; color: var(--text-primary); text-align: center; margin-bottom: 2.5rem; }
-    .faq-item { background: var(--surface-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: 1.5rem 1.75rem; margin-bottom: 1.25rem; }
+    .faq-title { font-family: var(--font-serif); font-size: 2.2rem; font-weight: 700; color: var(--text-primary); text-align: center; margin-bottom: var(--space-xl); }
+    .faq-item { background: var(--surface-card); border: 1px solid var(--border-light); border-radius: var(--radius-md); padding: var(--space-lg) 1.75rem; margin-bottom: 1.25rem; }
     .faq-question { font-family: var(--font-serif); font-size: 1.3rem; font-weight: 600; color: var(--text-primary); margin-bottom: 0.6rem; }
     .faq-answer { font-family: var(--font-sans); color: var(--text-secondary); font-size: 1rem; line-height: 1.65; margin: 0; }
 
     /* Toast Notification */
-    .toast { position: fixed; bottom: 2rem; right: 2rem; background: #1e293b; color: #fff; padding: 0.85rem 1.5rem; border-radius: var(--radius-pill); box-shadow: var(--shadow-lg); font-size: 0.9rem; font-weight: 500; display: flex; align-items: center; gap: 0.6rem; z-index: 9999; transform: translateY(100px); opacity: 0; transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
+    .toast { position: fixed; bottom: 2rem; right: 2rem; background: var(--color-accent); color: var(--color-paper); padding: 0.85rem var(--space-lg); border-radius: var(--radius-pill); box-shadow: var(--shadow-lg); font-size: 0.9rem; font-weight: 500; display: flex; align-items: center; gap: 0.6rem; z-index: 9999; transform: translateY(100px); opacity: 0; transition: background-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.3s cubic-bezier(0.16, 1, 0.3, 1), transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); }
     .toast.show { transform: translateY(0); opacity: 1; }
 
     @media (max-width: 768px) {
-      .article-wrap { padding: 1.5rem 1rem 3.5rem; }
+      .article-wrap { padding: var(--space-lg) var(--space-md) 3.5rem; }
       .gandhi-grid { grid-template-columns: 1fr; }
-      .author-spotlight { padding: 1.5rem; flex-direction: column; text-align: center; }
+      .author-spotlight { padding: var(--space-lg); flex-direction: column; text-align: center; }
     }
   </style>
 </head>
@@ -190,7 +190,7 @@
           <i class="fa-solid fa-compass"></i>
           <span>Explore 78,000+ Quotes</span>
         </a>
-        <a href="/poster.html" class="drawer-item">
+        <a href="../poster.html" class="drawer-item">
           <i class="fa-solid fa-palette"></i>
           <span>Poster Studio</span>
         </a>
@@ -200,7 +200,7 @@
         </a>
         <a href="/authors/" class="drawer-item">
           <i class="fa-solid fa-users"></i>
-          <span>Authors A–Z</span>
+          <span>Authors A to Z</span>
         </a>
       </div>
     </nav>
@@ -1215,10 +1215,10 @@
 
       <div class="footer-links">
         <div class="footer-col">
-          <h4>Navigation</h4>
+          <h3>Navigation</h3>
           <a href="/">Home</a>
           <a href="/quotes.html">Quotes Library</a>
-          <a href="/poster.html">Poster Studio</a>
+          <a href="../poster.html">Poster Studio</a>
           <a href="/quotes/">Browse Categories</a>
           <a href="/authors/">Browse Authors</a>
           <a href="/about.html">About Us</a>
@@ -1227,7 +1227,7 @@
         </div>
 
         <div class="footer-col">
-          <h4>Related Topics</h4>
+          <h3>Related Topics</h3>
           <a href="/authors/mahatma-gandhi.html">Mahatma Gandhi Quotes</a>
           <a href="/quotes/popular-quotes.html">100 Most Popular Quotes</a>
           <a href="/quotes/stoic-philosophy/stoic-philosophy-seneca-wisdom.html">Wisdom Quotes</a>
@@ -1244,11 +1244,22 @@
 
   <!-- Toast Notification -->
   <div class="toast" id="copyToast">
-    <i class="fa-solid fa-circle-check" style="color:#22c55e;"></i>
+    <i class="fa-solid fa-circle-check" style="color:var(--color-success);"></i>
     <span>Quote copied to clipboard!</span>
   </div>
 
   <script>
+    (function() {
+      const toggle = document.getElementById('quotesMenuToggle');
+      const drawer = document.getElementById('quotesMobileDrawer');
+      if (toggle && drawer) {
+        toggle.addEventListener('click', () => {
+          const isOpen = drawer.classList.toggle('active');
+          drawer.setAttribute('aria-hidden', String(!isOpen));
+          toggle.setAttribute('aria-expanded', String(isOpen));
+        });
+      }
+    })();
     function copyQuote(btn, text) {
       navigator.clipboard.writeText(text).then(() => {
         const toast = document.getElementById('copyToast');

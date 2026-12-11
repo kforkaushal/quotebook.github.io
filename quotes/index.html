@@ -15,7 +15,7 @@
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="../src/css/style.css">
   <link rel="icon" type="image/png" sizes="32x32" href="../data/img/favicon-32x32.png">
@@ -65,107 +65,44 @@
   <style>
     .quotes-hub { max-width: 1380px; margin: 0 auto; padding: 1.5rem 1.5rem 5rem; }
     .hub-header { text-align: center; margin-bottom: 3rem; max-width: 820px; margin-left: auto; margin-right: auto; }
-    .hub-badge { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--orange-50); color: var(--orange-700); border: 1px solid var(--orange-100); padding: 0.4rem 1.15rem; border-radius: var(--radius-pill); font-size: 0.85rem; font-weight: 700; margin-bottom: 1.25rem; }
-    .hub-title { font-family: var(--font-serif); font-size: clamp(2.4rem, 5vw, 3.6rem); color: var(--text-primary); margin-bottom: 1rem; font-weight: 700; line-height: 1.15; }
+    .hub-badge { display: inline-flex; align-items: center; gap: var(--space-xs); background: var(--orange-50); color: var(--orange-700); border: 1px solid var(--orange-100); padding: 0.4rem 1.15rem; border-radius: var(--radius-pill); font-size: 0.85rem; font-weight: 700; margin-bottom: 1.25rem; }
+    .hub-title { font-family: var(--font-serif); font-size: clamp(2.4rem, 5vw, 3.6rem); color: var(--text-primary); margin-bottom: var(--space-md); font-weight: 700; line-height: 1.15; }
     .hub-desc { font-family: var(--font-sans); color: var(--text-secondary); font-size: 1.15rem; line-height: 1.65; margin-bottom: 2rem; }
 
-    .hub-search-bar { max-width: 580px; margin: 0 auto 2.5rem; position: relative; }
-    .hub-search-input { width: 100%; padding: 0.95rem 1.25rem 0.95rem 3.25rem; border: 1.5px solid var(--border-light); border-radius: var(--radius-pill); font-family: var(--font-sans); font-size: 1.05rem; background: var(--surface-card); color: var(--text-primary); outline: none; box-shadow: var(--shadow-sm); transition: all var(--transition-fast); }
-    .hub-search-input:focus { border-color: var(--accent-primary); box-shadow: 0 0 0 4px rgba(193, 89, 44, 0.12); }
+    .hub-search-bar { max-width: 580px; margin: 0 auto var(--space-xl); position: relative; }
+    .hub-search-input { width: 100%; padding: 0.95rem 1.25rem 0.95rem 3.25rem; border: 1.5px solid var(--border-light); border-radius: var(--radius-pill); font-family: var(--font-sans); font-size: 1.05rem; background: var(--surface-card); color: var(--text-primary); outline: none; box-shadow: var(--shadow-sm); transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast); }
+    .hub-search-input:focus { border-color: var(--accent-primary); box-shadow: 0 0 0 4px var(--tint-ink-subtle); }
     .hub-search-icon { position: absolute; left: 1.35rem; top: 50%; transform: translateY(-50%); color: var(--text-muted); font-size: 1.1rem; }
 
-    .popular-banner { background: linear-gradient(135deg, var(--teal-700), #0d2e2d); border-radius: var(--radius-lg); padding: 2.2rem 2.5rem; color: #fff; margin-bottom: 3.5rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; box-shadow: var(--shadow-md); }
+    .popular-banner { background: linear-gradient(135deg, var(--teal-700), var(--orange-900)); border-radius: var(--radius-lg); padding: 2.2rem var(--space-xl); color: var(--color-paper); margin-bottom: 3.5rem; display: flex; align-items: center; justify-content: space-between; gap: 2rem; flex-wrap: wrap; box-shadow: var(--shadow-md); }
     .popular-content { max-width: 650px; }
-    .popular-tag { display: inline-flex; align-items: center; gap: 0.4rem; background: rgba(255,255,255,0.2); padding: 0.3rem 0.85rem; border-radius: var(--radius-pill); font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 0.75rem; }
-    .popular-title { font-family: var(--font-serif); font-size: 1.85rem; margin-bottom: 0.5rem; font-weight: 700; color: #fff; }
-    .popular-text { font-size: 0.95rem; color: rgba(255,255,255,0.85); line-height: 1.6; margin: 0; }
-    .popular-btn { display: inline-flex; align-items: center; gap: 0.6rem; background: #fff; color: var(--teal-700); padding: 0.85rem 1.6rem; border-radius: var(--radius-pill); text-decoration: none; font-weight: 700; font-size: 0.95rem; transition: transform var(--transition-fast), box-shadow var(--transition-fast); flex-shrink: 0; }
-    .popular-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+    .popular-tag { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--tint-paper-mid); padding: 0.3rem 0.85rem; border-radius: var(--radius-pill); font-size: var(--space-sm); font-weight: 600; text-transform: none; letter-spacing: 0; margin-bottom: var(--space-sm); }
+    .popular-title { font-family: var(--font-serif); font-size: 1.85rem; margin-bottom: var(--space-xs); font-weight: 700; color: var(--color-paper); }
+    .popular-text { font-size: 0.95rem; color: var(--color-paper-2); line-height: 1.6; margin: 0; }
+    .popular-btn { display: inline-flex; align-items: center; gap: 0.6rem; background: var(--color-paper); color: var(--teal-700); padding: 0.85rem 1.6rem; border-radius: var(--radius-pill); text-decoration: none; font-weight: 700; font-size: 0.95rem; transition: transform var(--transition-fast), box-shadow var(--transition-fast); flex-shrink: 0; }
+    .popular-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 20px var(--tint-ink-subtle); }
 
     .categories-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 1.75rem; }
     .category-card { background: var(--surface-card); border: 1px solid var(--border-light); border-radius: var(--radius-lg); padding: 1.75rem; display: flex; flex-direction: column; gap: 1.25rem; box-shadow: var(--shadow-sm); transition: transform var(--transition-smooth), box-shadow var(--transition-smooth), border-color var(--transition-smooth); }
     .category-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); border-color: var(--accent-primary); }
-    .cat-card-header { display: flex; align-items: center; gap: 1rem; }
+    .cat-card-header { display: flex; align-items: center; gap: var(--space-md); }
     .cat-icon-badge { width: 50px; height: 50px; border-radius: 14px; background: var(--orange-50); color: var(--orange-700); border: 1px solid var(--orange-100); display: flex; align-items: center; justify-content: center; font-size: 1.35rem; flex-shrink: 0; }
     .cat-meta { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
     .cat-title { font-family: var(--font-serif); font-size: 1.35rem; font-weight: 700; margin: 0; color: var(--text-primary); }
     .cat-title a { text-decoration: none; color: inherit; transition: color var(--transition-fast); }
     .cat-title a:hover { color: var(--accent-primary); }
-    .cat-pages-count { font-size: 0.8rem; color: var(--text-muted); font-weight: 500; }
+    .cat-pages-count { font-size: var(--space-sm); color: var(--text-muted); font-weight: 500; }
 
-    .subtopics-wrap { display: flex; flex-wrap: wrap; gap: 0.5rem; }
-    .subtopic-chip { display: inline-flex; align-items: center; padding: 0.4rem 0.9rem; border-radius: var(--radius-pill); font-size: 0.85rem; text-decoration: none; background: var(--paper-100); color: var(--text-secondary); border: 1px solid var(--border-light); transition: all var(--transition-fast); }
-    .subtopic-chip:hover { background: var(--accent-primary); color: #fff; border-color: var(--accent-primary); }
+    .subtopics-wrap { display: flex; flex-wrap: wrap; gap: var(--space-xs); }
+    .subtopic-chip { display: inline-flex; align-items: center; padding: 0.4rem 0.9rem; border-radius: var(--radius-pill); font-size: 0.85rem; text-decoration: none; background: var(--paper-100); color: var(--text-secondary); border: 1px solid var(--border-light); transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast); }
+    .subtopic-chip:hover { background: var(--accent-primary); color: var(--color-paper); border-color: var(--accent-primary); }
     .subtopic-more { display: inline-flex; align-items: center; padding: 0.4rem 0.85rem; border-radius: var(--radius-pill); font-size: 0.82rem; font-weight: 600; text-decoration: none; background: transparent; color: var(--accent-primary); border: 1px dashed var(--accent-primary); }
     .subtopic-more:hover { background: var(--orange-50); }
 
     @media (max-width: 768px) {
-      .quotes-hub { padding: 1.5rem 1rem 3rem; }
-      .categories-grid { grid-template-columns: 1fr; }
+      .quotes-hub { padding: var(--space-lg) var(--space-md) 3rem; }
+      .categories-grid { grid-template-columns: minmax(0, 1fr); }
       .popular-banner { padding: 1.75rem; flex-direction: column; align-items: flex-start; }
-      .mobile-menu-toggle {
-        display: flex !important;
-        align-items: center;
-        justify-content: center;
-        background: none;
-        border: none;
-        font-size: 1.4rem;
-        color: var(--text-primary);
-        cursor: pointer;
-        padding: 0.5rem;
-      }
-      .header-actions {
-        display: none !important;
-      }
-      .home-nav-links {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background: var(--surface-header);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border-bottom: 1px solid var(--border-light);
-        display: flex;
-        flex-direction: column;
-        padding: 1.25rem 1.5rem;
-        gap: 1rem;
-        box-shadow: var(--shadow-lg);
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-        transform: translateY(-8px);
-        transition: all var(--transition-smooth);
-        z-index: 1000;
-      }
-      .home-nav-links.active {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-        transform: translateY(0);
-      }
-      .home-nav-links .nav-link {
-        font-size: 1.05rem;
-        padding: 0.4rem 0;
-        color: var(--text-primary);
-        font-weight: 500;
-      }
-      .home-nav-links .nav-link.active {
-        color: var(--accent-primary);
-        font-weight: 700;
-      }
-      .mobile-only-cta {
-        display: inline-flex !important;
-        justify-content: center;
-        align-items: center;
-        background: var(--accent-primary);
-        color: #ffffff !important;
-        padding: 0.75rem 1.25rem !important;
-        border-radius: var(--radius-pill);
-        font-weight: 600 !important;
-        margin-top: 0.5rem;
-        text-align: center;
-      }
     }
   </style>
 </head>
@@ -701,7 +638,7 @@
 
       <div class="footer-links">
         <div class="footer-col">
-          <h4>Navigation</h4>
+          <h3>Navigation</h3>
           <a href="/">Home</a>
           <a href="../quotes.html">Quotes Library</a>
           <a href="./">Browse Categories</a>
@@ -712,7 +649,7 @@
         </div>
 
         <div class="footer-col">
-          <h4>Popular Topics</h4>
+          <h3>Popular Topics</h3>
           <a href="popular-quotes.html">Popular Quotes</a>
           <a href="../quotes/stoic-philosophy/stoic-philosophy-seneca-wisdom.html">Wisdom</a>
           <a href="../quotes/stoic-philosophy/stoic-philosophy-marcus-aurelius-style.html">Philosophy</a>

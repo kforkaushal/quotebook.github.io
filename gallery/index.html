@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -15,7 +15,7 @@
   </script>
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Quotes Gallery — Download Beautiful Quote Posters</title>
+  <title>Quotes Gallery: Download Visual Quote Posters</title>
   <meta name="description"
     content="Browse our gallery of stunning quotes overlaid on high-quality Pixabay photography. Download them instantly for social media.">
   <meta name="keywords"
@@ -79,7 +79,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=Caveat:wght@600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700&family=IBM+Plex+Mono:wght@400&family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Outfit:wght@500;600&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -150,12 +150,12 @@
   <main class="main-container">
     <section class="gallery-hero">
       <h1>Visual Quotes Gallery</h1>
-      <p>Discover beautiful quotes paired with high-quality photography. Click to download and share them anywhere.</p>
+      <p>Discover curated quotes paired with fine photography to download and share.</p>
     </section>
-    <section class="quotes-grid-container" style="padding-top: 2rem;">
+    <section class="quotes-grid-container" style="padding-top: var(--space-xl);">
       <div class="quotes-grid" id="galleryGrid">
         <div class="loading-state">
-          <i class="fa-solid fa-circle-notch fa-spin"></i> Loading gallery posters...
+          <i class="fa-solid fa-spinner fa-spin"></i> Loading gallery posters…
         </div>
       </div>
 
@@ -177,7 +177,7 @@
       <p style="color:var(--text-secondary);line-height:1.7;margin-bottom:1.75rem;">
         Every card in the Visual Quotes Gallery pairs verified lines from classic philosophers, novelists, and modern
         thinkers with curated background photography. Click any poster to download a share-ready graphic for Instagram,
-        WhatsApp Status, or desktop study — or customize your own layout inside <a href="../poster.html"
+        WhatsApp Status, or desktop study, or customize your own layout inside <a href="../poster.html"
           style="color:var(--accent-primary);font-weight:600;">Poster Studio</a>.
       </p>
       <h2 style="font-family:var(--font-serif);font-size:1.7rem;color:var(--text-primary);margin-bottom:0.75rem;">
@@ -212,7 +212,7 @@
 
       <div class="footer-links">
         <div class="footer-col">
-          <h4>Navigation</h4>
+          <h3>Navigation</h3>
           <a href="/">Home</a>
           <a href="../quotes.html">Quotes Library</a>
           <a href="../poster.html">Poster Studio</a>
@@ -222,7 +222,7 @@
         </div>
 
         <div class="footer-col">
-          <h4>Categories</h4>
+          <h3>Categories</h3>
           <a href="../quotes/popular-quotes.html">Popular Quotes</a>
           <a href="../quotes/stoic-philosophy/stoic-philosophy-seneca-wisdom.html">Wisdom</a>
           <a href="../quotes/stoic-philosophy/stoic-philosophy-marcus-aurelius-style.html">Philosophy</a>
@@ -238,7 +238,7 @@
   </footer>
 
   <!-- Hidden Canvas used for generating the downloadable image -->
-  <canvas id="downloadCanvas" class="hidden-canvas"></canvas>
+  <canvas id="downloadCanvas" class="hidden-canvas" aria-label="Gallery quote poster export canvas"></canvas>
 
   <script src="../src/js/config.js"></script>
   <script src="gallery.js"></script>

@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -34,26 +34,26 @@
   <!-- Open Graph (Facebook / WhatsApp / LinkedIn) -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Quotebook">
-  <meta property="og:title" content="Inspirational &amp; Famous Quotes Library — 1M+ Quotes | Quotebook">
+  <meta property="og:title" content="Inspirational &amp; Famous Quotes Library — 78,000+ Quotes | Quotebook">
   <meta property="og:description"
-    content="Explore 1 million+ inspirational, motivational, love and wisdom quotes. Browse by author or category, copy in one tap, listen aloud, and create stunning quote posters — all free on Quotebook.">
+    content="Explore 78,000+ inspirational, motivational, love and wisdom quotes. Browse by author or category, copy in one tap, listen aloud, and create stunning quote posters — all free on Quotebook.">
   <meta property="og:url" content="https://quotebook.me/quotes.html">
   <meta property="og:image" content="https://quotebook.me/data/img/quotebook-quotes.jpg">
   <meta property="og:image:secure_url" content="https://quotebook.me/data/img/quotebook-quotes.jpg">
-  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Quotebook — browse 1 million+ quotes by category and author">
+  <meta property="og:image:alt" content="Quotebook — browse 78,000+ quotes by category and author">
   <meta property="og:locale" content="en_US">
 
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@quotebookme">
-  <meta name="twitter:title" content="Inspirational &amp; Famous Quotes Library — 1M+ Quotes | Quotebook">
+  <meta name="twitter:title" content="Inspirational &amp; Famous Quotes Library — 78,000+ Quotes | Quotebook">
   <meta name="twitter:description"
-    content="Explore 1M+ inspirational, motivational, love &amp; wisdom quotes across 57 categories. Copy, listen aloud, and create stunning posters — free on Quotebook.">
+    content="Explore 78,000+ inspirational, motivational, love &amp; wisdom quotes across 57 categories. Copy, listen aloud, and create stunning posters — free on Quotebook.">
   <meta name="twitter:image" content="https://quotebook.me/data/img/quotebook-quotes.jpg">
-  <meta name="twitter:image:alt" content="Quotebook quotes library — browse 1M+ quotes free">
+  <meta name="twitter:image:alt" content="Quotebook quotes library — browse 78,000+ quotes free">
 
   <!-- ═══════════════════════════════════════════════════════════
        JSON-LD STRUCTURED DATA
@@ -184,7 +184,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=Caveat:wght@600&family=Fira+Code:wght@400;500&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700&family=IBM+Plex+Mono:wght@400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,700&family=Outfit:wght@600&family=Caveat:wght@600&display=swap"
     rel="stylesheet">
 
   <!-- Font Awesome Icons -->
@@ -277,7 +277,7 @@
       <div class="drawer-inner">
         <div class="drawer-search-box" id="drawerSearchWrapper">
           <i class="fa-solid fa-magnifying-glass drawer-search-icon"></i>
-          <input type="text" id="drawerSearchInput" placeholder="Search 1 Million+ quotes..." autocomplete="off">
+          <input type="text" id="drawerSearchInput" placeholder="Search 78,000+ quotes..." autocomplete="off">
           <button id="drawerSearchSubmit" aria-label="Search"><i class="fa-solid fa-arrow-right"></i></button>
           <!-- Drawer Page Suggestion Dropdown -->
           <div class="page-suggestions-dropdown" id="drawerSuggestionsDropdown" role="listbox"
@@ -315,7 +315,7 @@
         </a>
         <a href="authors/" class="drawer-item">
           <i class="fa-solid fa-users"></i>
-          <span>Authors A–Z</span>
+          <span>Authors A to Z</span>
         </a>
         <button class="drawer-item lite-mode-toggle-btn" id="toggleDataSaverDrawer">
           <i class="fa-solid fa-leaf"></i>
@@ -501,7 +501,7 @@
       <div class="poster-studio-body">
         <div class="poster-preview-panel">
           <div class="canvas-wrapper">
-            <canvas id="posterCanvas" width="1080" height="1080"></canvas>
+            <canvas id="posterCanvas" width="1080" height="1080" aria-label="Poster preview canvas"></canvas>
             <div class="canvas-loader hidden" id="canvasLoader">
               <div class="loader-spinner"></div>
               <span>Loading backdrop...</span>
@@ -577,7 +577,7 @@
         <blockquote class="zen-quote" id="zenQuote">
           "The unexamined life is not worth living."
         </blockquote>
-        <div class="zen-author" id="zenAuthor">— Socrates</div>
+        <div class="zen-author" id="zenAuthor">Socrates</div>
       </div>
 
       <div class="zen-controls">
@@ -587,23 +587,6 @@
         <button class="zen-ctrl-btn" id="zenBtnAudio" title="Toggle Speech Aloud"><i
             class="fa-solid fa-volume-high"></i></button>
       </div>
-    </div>
-  </div>
-
-  <!-- Fullscreen Zen Mode Modal -->
-  <div class="modal-overlay zen-mode hidden" id="zenModeModal">
-    <button class="close-modal-btn" id="closeZenModal"><i class="fa-solid fa-xmark"></i></button>
-    <div class="zen-controls">
-      <button class="icon-btn-text" id="zenBtnPrev"><i class="fa-solid fa-chevron-left"></i></button>
-      <button class="icon-btn-text" id="zenBtnNext"><i class="fa-solid fa-chevron-right"></i></button>
-      <button class="icon-btn-text" id="zenBtnPlayPause"><i class="fa-solid fa-pause"></i></button>
-    </div>
-    <div class="zen-quote-display">
-      <blockquote id="zenQuoteText"></blockquote>
-      <span id="zenQuoteAuthor"></span>
-    </div>
-    <div class="zen-progress-bar">
-      <div class="zen-progress-fill" id="zenProgressFill"></div>
     </div>
   </div>
 
@@ -639,7 +622,7 @@
   <div class="drawer-backdrop hidden" id="bookmarksDrawerBackdrop">
     <aside class="bookmarks-drawer" id="bookmarksDrawer">
       <div class="drawer-header">
-        <h3><i class="fa-solid fa-heart text-danger"></i> Saved Quotes</h3>
+        <h3>Saved Quotes</h3>
         <button class="close-drawer-btn" id="closeBookmarksDrawer"><i class="fa-solid fa-xmark"></i></button>
       </div>
 
@@ -673,7 +656,7 @@
 
       <div class="footer-links">
         <div class="footer-col">
-          <h4>Navigation</h4>
+          <h3>Navigation</h3>
           <a href="/">Home</a>
           <a href="quotes.html">Quotes Library</a>
           <a href="quotes/">Browse Categories</a>
@@ -685,7 +668,7 @@
         </div>
 
         <div class="footer-col">
-          <h4>Categories &amp; Legal</h4>
+          <h3>Categories &amp; Legal</h3>
           <a href="quotes/popular-quotes.html">Popular Quotes</a>
           <a href="quotes/stoic-philosophy/stoic-philosophy-seneca-wisdom.html">Wisdom</a>
           <a href="quotes/stoic-philosophy/stoic-philosophy-marcus-aurelius-style.html">Philosophy</a>

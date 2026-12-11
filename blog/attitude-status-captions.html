@@ -38,7 +38,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=Caveat:wght@600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700&family=IBM+Plex+Mono:wght@400&display=swap"
     rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="../src/css/style.css">
@@ -85,7 +85,7 @@
       font-size: .75rem;
       font-weight: 700;
       letter-spacing: .08em;
-      text-transform: uppercase;
+      text-transform: none;
       padding: .3rem .85rem;
       border-radius: var(--radius-pill);
       margin-bottom: 1.25rem;
@@ -105,7 +105,7 @@
       gap: 1.25rem;
       color: var(--text-muted);
       font-size: .88rem;
-      margin-bottom: 2.5rem;
+      margin-bottom: var(--space-xl);
       flex-wrap: wrap;
     }
 
@@ -119,8 +119,8 @@
       font-size: 1.12rem;
       color: var(--text-secondary);
       line-height: 1.8;
-      margin-bottom: 2.5rem;
-      padding-bottom: 2.5rem;
+      margin-bottom: var(--space-xl);
+      padding-bottom: var(--space-xl);
       border-bottom: 1px solid var(--border-light);
     }
 
@@ -131,9 +131,9 @@
     .post-toc {
       background: var(--paper-0);
       border: 1px solid var(--border-light);
-      border-left: 4px solid var(--accent-primary);
+      
       border-radius: var(--radius-md);
-      padding: 1.5rem 1.75rem;
+      padding: var(--space-lg) 1.75rem;
       margin-bottom: 3rem;
     }
 
@@ -141,7 +141,7 @@
       font-family: var(--font-serif);
       font-size: 1.2rem;
       font-weight: 700;
-      margin-bottom: 1rem;
+      margin-bottom: var(--space-md);
       color: var(--text-primary);
       display: block;
     }
@@ -180,24 +180,24 @@
       font-size: 1rem;
       color: var(--text-secondary);
       line-height: 1.7;
-      margin-bottom: 1.5rem;
+      margin-bottom: var(--space-lg);
     }
 
     .caption-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 1rem;
+      gap: var(--space-md);
     }
 
     .caption-card {
       background: var(--surface-card);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-md);
-      padding: 1.25rem 1.5rem;
+      padding: 1.25rem var(--space-lg);
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 1rem;
+      gap: var(--space-md);
       box-shadow: var(--shadow-sm);
       transition: box-shadow var(--transition-fast);
     }
@@ -242,7 +242,7 @@
     .tips-box h2 {
       font-family: var(--font-serif);
       font-size: 1.7rem;
-      margin-bottom: 1rem;
+      margin-bottom: var(--space-md);
       color: var(--text-primary);
     }
 
@@ -297,23 +297,23 @@
       background: var(--surface-card);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-pill);
-      padding: .45rem 1rem;
+      padding: .45rem var(--space-md);
       font-size: .9rem;
       color: var(--text-primary);
       text-decoration: none;
-      transition: all var(--transition-fast);
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
     }
 
     .link-chip:hover {
       background: var(--accent-primary);
-      color: #fff;
+      color: var(--color-paper);
       border-color: var(--accent-primary);
     }
 
     .post-cta {
       background: linear-gradient(135deg, var(--orange-900), var(--orange-700));
       border-radius: var(--radius-lg);
-      padding: 2.5rem 2rem;
+      padding: var(--space-xl) 2rem;
       text-align: center;
       margin: 3.5rem 0;
     }
@@ -321,20 +321,20 @@
     .post-cta h2 {
       font-family: var(--font-serif);
       font-size: 2rem;
-      color: #fff;
+      color: var(--color-paper);
       margin-bottom: .6rem;
     }
 
     .post-cta p {
-      color: rgba(255, 255, 255, .8);
-      margin-bottom: 1.5rem;
+      color: var(--color-paper-2);
+      margin-bottom: var(--space-lg);
     }
 
     .btn-post-cta {
       display: inline-flex;
       align-items: center;
       gap: .6rem;
-      background: #fff;
+      background: var(--color-paper);
       color: var(--orange-700);
       font-weight: 700;
       font-size: .95rem;
@@ -355,21 +355,21 @@
     .related-posts-section h2 {
       font-family: var(--font-serif);
       font-size: 1.7rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: var(--space-lg);
       color: var(--text-primary);
     }
 
     .related-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-      gap: 1rem;
+      gap: var(--space-md);
     }
 
     .related-card {
       background: var(--surface-card);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-md);
-      padding: 1.5rem;
+      padding: var(--space-lg);
       text-decoration: none;
       color: inherit;
       transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
@@ -387,7 +387,7 @@
       font-size: .72rem;
       font-weight: 700;
       color: var(--accent-primary);
-      text-transform: uppercase;
+      text-transform: none;
       letter-spacing: .08em;
     }
 
@@ -404,7 +404,7 @@
       }
 
       .blog-post-wrap {
-        padding: 1.5rem 1.25rem 4rem;
+        padding: var(--space-lg) 1.25rem var(--space-2xl);
       }
 
       .caption-grid {
@@ -494,7 +494,7 @@
 
       <!-- Section 1: Short -->
       <section class="post-section" id="short-attitude">
-        <h2>Short Attitude Status (1–2 Lines)</h2>
+        <h2>Short Attitude Status (1: 2 Lines)</h2>
         <p class="section-intro">Short, punchy, and powerful. These one-liners are perfect for WhatsApp DP status where
           brevity is everything.</p>
         <div class="caption-grid">
@@ -1152,7 +1152,7 @@
       </div>
       <div class="footer-links">
         <div class="footer-col">
-          <h4>Navigation</h4>
+          <h3>Navigation</h3>
           <a href="/">Home</a>
           <a href="../quotes.html">Quotes Library</a>
           <a href="../poster.html">Poster Studio</a>
@@ -1161,7 +1161,7 @@
           <a href="../privacy.html">Privacy Policy</a>
         </div>
         <div class="footer-col">
-          <h4>More Collections</h4>
+          <h3>More Collections</h3>
           <a href="../quotes/instagram-captions/instagram-captions-food.html">Food Captions</a>
           <a href="../quotes/birthday/birthday-general.html">Birthday Captions</a>
           <a href="../quotes/love/love-general.html">Love Captions</a>

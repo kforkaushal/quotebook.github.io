@@ -16,7 +16,7 @@
     gtag('config', 'G-P7WSN8P37J');
   </script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Terms & Conditions — Quotebook</title>
+  <title>Terms & Conditions: Quotebook</title>
   <meta name="description"
     content="Quotebook's Terms & Conditions. Learn about our privacy practices, API usage, and our strict no-data-collection policy.">
   <meta name="keywords" content="quotebook terms, quotebook conditions, quotebook privacy, quotebook API usage policy, quotebook legal">
@@ -65,7 +65,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
-    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=Caveat:wght@600&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700&family=IBM+Plex+Mono:wght@400&display=swap"
     rel="stylesheet">
 
   <!-- Font Awesome Icons -->
@@ -88,7 +88,7 @@
     .page-title {
       font-family: var(--font-serif);
       font-size: 3.5rem;
-      margin-bottom: 0.5rem;
+      margin-bottom: var(--space-xs);
       color: var(--accent-primary);
       text-align: center;
     }
@@ -103,33 +103,33 @@
     .page-content-wrapper p {
       font-size: 1.15rem;
       line-height: 1.8;
-      margin-bottom: 1.5rem;
+      margin-bottom: var(--space-lg);
     }
     
     .page-content-wrapper h2 {
       font-family: var(--font-serif);
       font-size: 2.2rem;
-      margin: 2.5rem 0 1rem;
+      margin: var(--space-xl) 0 var(--space-md);
       color: var(--text-primary);
     }
 
     .page-content-wrapper h3 {
       font-family: var(--font-sans);
       font-size: 1.3rem;
-      margin: 1.5rem 0 0.5rem;
+      margin: var(--space-lg) 0 var(--space-xs);
       color: var(--text-primary);
     }
     
     .feature-list {
       list-style-type: none;
       padding-left: 0;
-      margin-top: 1.5rem;
+      margin-top: var(--space-lg);
     }
     
     .feature-list li {
       position: relative;
       padding-left: 2rem;
-      margin-bottom: 1rem;
+      margin-bottom: var(--space-md);
       font-size: 1.1rem;
     }
     
@@ -142,10 +142,10 @@
     
     @media (max-width: 768px) {
       .header-actions { display: none !important; }
-      .page-content-wrapper { margin: 90px auto 40px; padding: 0 1.25rem; }
+      .page-content-wrapper { margin: var(--space-3xl) auto var(--space-xl); padding: 0 1.25rem; }
       .page-title { font-size: 2.2rem; }
-      .page-content-wrapper h2 { font-size: 1.6rem; margin: 1.5rem 0 1rem; }
-      .page-content-wrapper h3 { font-size: 1.2rem; margin: 1rem 0 0.5rem; }
+      .page-content-wrapper h2 { font-size: 1.6rem; margin: var(--space-lg) 0 var(--space-md); }
+      .page-content-wrapper h3 { font-size: 1.2rem; margin: var(--space-md) 0 var(--space-xs); }
       .page-content-wrapper p, .feature-list li { font-size: 1.05rem; }
     }
   </style>
@@ -205,7 +205,7 @@
     
     <ul class="feature-list">
       <li><i class="fa-solid fa-shield-halved"></i> <strong>No Account Required:</strong> You can browse, listen to, and generate posters for all 78,000+ quotes entirely anonymously.</li>
-      <li><i class="fa-solid fa-hard-drive"></i> <strong>Local Storage Only:</strong> Features like your saved bookmarks and "Lite Mode" preferences are stored strictly locally on your own browser (using `localStorage`). This data never leaves your device and is never transmitted to our servers.</li>
+      <li><i class="fa-solid fa-hard-drive"></i> <strong>Local Storage Only:</strong> Features like your saved bookmarks and "Lite Mode" preferences are stored strictly locally on your own browser (using <code>localStorage</code>). This data never leaves your device and is never transmitted to our servers.</li>
       <li><i class="fa-solid fa-chart-line"></i> <strong>Basic Analytics:</strong> We use Google Analytics solely to monitor overall website traffic and ensure our servers are running smoothly. We do not track individual users or correlate activity across sessions.</li>
     </ul>
 
@@ -241,7 +241,7 @@
 
       <div class="footer-links">
         <div class="footer-col">
-          <h4>Navigation</h4>
+          <h3>Navigation</h3>
           <a href="/">Home</a>
           <a href="quotes.html">Quotes Library</a>
           <a href="poster.html">Poster Studio</a>
@@ -251,7 +251,7 @@
         </div>
 
         <div class="footer-col">
-          <h4>Categories</h4>
+          <h3>Categories</h3>
           <a href="quotes/popular-quotes.html">Popular Quotes</a>
           <a href="quotes/stoic-philosophy/stoic-philosophy-seneca-wisdom.html">Wisdom</a>
           <a href="quotes/stoic-philosophy/stoic-philosophy-marcus-aurelius-style.html">Philosophy</a>

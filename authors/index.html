@@ -1,13 +1,15 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
-  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9227354288966999" crossorigin="anonymous"></script>
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-9227354288966999"
+    crossorigin="anonymous"></script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-P7WSN8P37J"></script>
   <script>
     window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
+    function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
     gtag('config', 'G-P7WSN8P37J');
   </script>
@@ -16,8 +18,10 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
-  
+  <link
+    href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700&family=IBM+Plex+Mono:wght@400&display=swap"
+    rel="stylesheet">
+
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="../src/css/style.css">
@@ -30,9 +34,11 @@
   <link rel="icon" type="image/png" sizes="512x512" href="../data/img/android-chrome-512x512.png">
 
   <!-- SEO Metadata -->
-  <title>Famous Quote Authors A–Z Directory | Quotebook</title>
-  <meta name="description" content="Browse 100+ famous thinkers, philosophers, leaders, and writers. Discover timeless quotes by Mahatma Gandhi, Albert Einstein, Steve Jobs, Rumi, and more.">
-  <meta name="keywords" content="quote authors, famous authors, philosophers, famous thinkers, Mahatma Gandhi quotes, Albert Einstein quotes, Steve Jobs quotes, Rumi quotes">
+  <title>Famous Quote Authors A to Z Directory | Quotebook</title>
+  <meta name="description"
+    content="Browse 100+ famous thinkers, philosophers, leaders, and writers. Discover timeless quotes by Mahatma Gandhi, Albert Einstein, Steve Jobs, Rumi, and more.">
+  <meta name="keywords"
+    content="quote authors, famous authors, philosophers, famous thinkers, Mahatma Gandhi quotes, Albert Einstein quotes, Steve Jobs quotes, Rumi quotes">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <link rel="canonical" href="https://quotebook.me/authors/">
 
@@ -40,16 +46,18 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Quotebook">
   <meta property="og:locale" content="en_US">
-  <meta property="og:title" content="Famous Quote Authors A–Z Directory | Quotebook">
-  <meta property="og:description" content="Browse 100+ famous thinkers, philosophers, leaders, and writers on Quotebook.">
+  <meta property="og:title" content="Famous Quote Authors A to Z Directory | Quotebook">
+  <meta property="og:description"
+    content="Browse 100+ famous thinkers, philosophers, leaders, and writers on Quotebook.">
   <meta property="og:url" content="https://quotebook.me/authors/">
   <meta property="og:image" content="https://quotebook.me/data/img/og-cover.png">
 
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:site" content="@quotebookme">
-  <meta name="twitter:title" content="Famous Quote Authors A–Z Directory | Quotebook">
-  <meta name="twitter:description" content="Browse 100+ famous thinkers, philosophers, leaders, and writers on Quotebook.">
+  <meta name="twitter:title" content="Famous Quote Authors A to Z Directory | Quotebook">
+  <meta name="twitter:description"
+    content="Browse 100+ famous thinkers, philosophers, leaders, and writers on Quotebook.">
   <meta name="twitter:image" content="https://quotebook.me/data/img/og-cover.png">
 
   <!-- Schema.org -->
@@ -76,7 +84,7 @@
   <style>
     /* Authors Directory Theme-Matched Styles */
     .authors-page-layout {
-      padding-top: 1.5rem;
+      padding-top: var(--space-lg);
       padding-bottom: 5rem;
     }
 
@@ -88,10 +96,11 @@
       margin-left: auto;
       margin-right: auto;
     }
+
     .authors-badge {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: var(--space-xs);
       background: var(--orange-50);
       color: var(--orange-700);
       border: 1px solid var(--orange-100);
@@ -99,17 +108,19 @@
       border-radius: var(--radius-pill);
       font-size: 0.85rem;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0;
       margin-bottom: 1.25rem;
     }
+
     .authors-hero-title {
       font-family: var(--font-serif);
       font-size: clamp(2.4rem, 5vw, 3.6rem);
       font-weight: 700;
       color: var(--text-primary);
       line-height: 1.15;
-      margin-bottom: 1rem;
+      margin-bottom: var(--space-md);
     }
+
     .authors-hero-desc {
       font-family: var(--font-sans);
       color: var(--text-secondary);
@@ -124,6 +135,7 @@
       margin: 0 auto;
       position: relative;
     }
+
     .authors-search-input {
       width: 100%;
       padding: 0.95rem 3rem 0.95rem 3.25rem;
@@ -135,12 +147,14 @@
       color: var(--text-primary);
       box-shadow: var(--shadow-sm);
       outline: none;
-      transition: all var(--transition-fast);
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
     }
+
     .authors-search-input:focus {
       border-color: var(--accent-primary);
-      box-shadow: 0 0 0 4px rgba(193, 89, 44, 0.12);
+      box-shadow: 0 0 0 4px var(--tint-ink-subtle);
     }
+
     .search-icon-left {
       position: absolute;
       left: 1.35rem;
@@ -150,6 +164,7 @@
       font-size: 1.1rem;
       pointer-events: none;
     }
+
     .search-clear-btn {
       position: absolute;
       right: 1.25rem;
@@ -164,11 +179,13 @@
       display: none;
       border-radius: 50%;
     }
+
     .search-clear-btn:hover {
       color: var(--text-primary);
     }
+
     .search-live-status {
-      margin-top: 0.75rem;
+      margin-top: var(--space-sm);
       font-size: 0.88rem;
       color: var(--text-muted);
       font-weight: 500;
@@ -183,12 +200,14 @@
       margin-bottom: 3.5rem;
       box-shadow: var(--shadow-sm);
     }
+
     .spotlight-header {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 1.5rem;
+      margin-bottom: var(--space-lg);
     }
+
     .spotlight-title {
       font-family: var(--font-serif);
       font-size: 1.45rem;
@@ -198,32 +217,37 @@
       align-items: center;
       gap: 0.6rem;
     }
+
     .spotlight-title i {
       color: var(--accent-primary);
     }
+
     .spotlight-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
       gap: 1.1rem;
     }
+
     .spotlight-card {
       display: flex;
       align-items: center;
-      gap: 1rem;
+      gap: var(--space-md);
       background: var(--paper-50);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-md);
-      padding: 1rem 1.15rem;
+      padding: var(--space-md) 1.15rem;
       text-decoration: none;
       color: inherit;
-      transition: all var(--transition-fast);
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
     }
+
     .spotlight-card:hover {
-      background: #ffffff;
+      background: var(--color-paper);
       border-color: var(--accent-primary);
       transform: translateY(-3px);
       box-shadow: var(--shadow-md);
     }
+
     .spotlight-avatar {
       width: 44px;
       height: 44px;
@@ -235,8 +259,9 @@
       font-weight: 700;
       font-size: 1rem;
       flex-shrink: 0;
-      color: #ffffff;
+      color: var(--color-paper);
     }
+
     .spotlight-details {
       display: flex;
       flex-direction: column;
@@ -244,6 +269,7 @@
       min-width: 0;
       flex: 1;
     }
+
     .spotlight-name {
       font-family: var(--font-serif);
       font-weight: 700;
@@ -253,23 +279,27 @@
       overflow: hidden;
       text-overflow: ellipsis;
     }
+
     .spotlight-count {
-      font-size: 0.8rem;
+      font-size: var(--space-sm);
       color: var(--text-muted);
       display: flex;
       align-items: center;
       gap: 0.35rem;
     }
+
     .spotlight-count i {
       font-size: 0.75rem;
       color: var(--accent-primary);
     }
+
     .spotlight-icon {
       font-size: 0.85rem;
       color: var(--text-muted);
       opacity: 0.6;
       transition: transform var(--transition-fast), color var(--transition-fast);
     }
+
     .spotlight-card:hover .spotlight-icon {
       transform: translate(2px, -2px);
       color: var(--accent-primary);
@@ -282,14 +312,13 @@
       top: 4.8rem;
       z-index: 40;
       margin-bottom: 3.5rem;
-      background: rgba(250, 246, 240, 0.94);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
+      background: var(--tint-ink-subtle);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-pill);
-      padding: 0.5rem 0.75rem;
+      padding: var(--space-xs) var(--space-sm);
       box-shadow: var(--shadow-sm);
     }
+
     .alpha-nav-scroll {
       display: flex;
       align-items: center;
@@ -300,13 +329,15 @@
       -webkit-overflow-scrolling: touch;
       padding: 0.15rem;
     }
+
     .alpha-nav-scroll::-webkit-scrollbar {
       display: none;
     }
+
     .alpha-pill {
       min-width: 34px;
       height: 34px;
-      padding: 0 0.5rem;
+      padding: 0 var(--space-xs);
       border-radius: var(--radius-pill);
       background: transparent;
       border: 1px solid transparent;
@@ -318,32 +349,36 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: all var(--transition-fast);
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
     }
+
     .alpha-pill:hover {
       background: var(--paper-100);
       color: var(--text-primary);
     }
+
     .alpha-pill.active {
       background: var(--accent-primary);
-      color: #ffffff;
+      color: var(--color-paper);
       border-color: var(--accent-primary);
-      box-shadow: 0 2px 8px rgba(193, 89, 44, 0.3);
+      box-shadow: 0 2px 8px var(--tint-ink-subtle);
     }
 
     /* Author Group Sections */
     .alpha-group-section {
-      margin-bottom: 4rem;
+      margin-bottom: var(--space-2xl);
       scroll-margin-top: 9.5rem;
     }
+
     .alpha-group-header {
       display: flex;
       align-items: center;
-      gap: 1rem;
-      margin-bottom: 1.5rem;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
       border-bottom: 2px solid var(--border-light);
       padding-bottom: 0.65rem;
     }
+
     .alpha-group-badge {
       width: 44px;
       height: 44px;
@@ -358,12 +393,13 @@
       align-items: center;
       justify-content: center;
     }
+
     .alpha-group-meta {
       font-family: var(--font-sans);
       font-size: 0.9rem;
       color: var(--text-muted);
       font-weight: 600;
-      letter-spacing: 0.02em;
+      letter-spacing: 0;
     }
 
     /* Authors Grid */
@@ -372,6 +408,7 @@
       grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
       gap: 1.25rem;
     }
+
     .author-item-card {
       background: var(--surface-card);
       border: 1px solid var(--border-light);
@@ -383,14 +420,16 @@
       align-items: center;
       gap: 1.1rem;
       box-shadow: var(--shadow-sm);
-      transition: all var(--transition-fast);
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
       position: relative;
     }
+
     .author-item-card:hover {
       transform: translateY(-3px);
       box-shadow: var(--shadow-md);
       border-color: var(--accent-primary);
     }
+
     .author-card-avatar {
       width: 48px;
       height: 48px;
@@ -402,12 +441,14 @@
       font-weight: 700;
       font-size: 1.05rem;
       flex-shrink: 0;
-      color: #ffffff;
+      color: var(--color-paper);
       transition: transform var(--transition-fast);
     }
+
     .author-item-card:hover .author-card-avatar {
       transform: scale(1.06);
     }
+
     .author-card-content {
       display: flex;
       flex-direction: column;
@@ -415,6 +456,7 @@
       min-width: 0;
       flex: 1;
     }
+
     .author-card-name {
       font-family: var(--font-serif);
       font-size: 1.22rem;
@@ -425,14 +467,16 @@
       text-overflow: ellipsis;
       line-height: 1.3;
     }
+
     .author-subtext {
-      font-size: 0.8rem;
+      font-size: var(--space-sm);
       color: var(--text-secondary);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       font-style: italic;
     }
+
     .author-card-count {
       font-size: 0.82rem;
       color: var(--text-muted);
@@ -441,155 +485,135 @@
       gap: 0.4rem;
       margin-top: 0.15rem;
     }
+
     .author-card-count i {
       color: var(--accent-primary);
       font-size: 0.75rem;
     }
+
     .author-card-arrow {
       color: var(--border-light);
       font-size: 0.95rem;
-      transition: all var(--transition-fast);
+      transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), opacity var(--transition-fast), transform var(--transition-fast);
       flex-shrink: 0;
     }
+
     .author-item-card:hover .author-card-arrow {
       color: var(--accent-primary);
       transform: translateX(4px);
     }
 
     /* Avatar Themes */
-    .avatar-terracotta { background: linear-gradient(135deg, #C1592C, #8C3D1D); }
-    .avatar-teal { background: linear-gradient(135deg, #165b59, #12403F); }
-    .avatar-amber { background: linear-gradient(135deg, #d97706, #b45309); }
-    .avatar-navy { background: linear-gradient(135deg, #2563eb, #1d4ed8); }
-    .avatar-sage { background: linear-gradient(135deg, #059669, #047857); }
-    .avatar-crimson { background: linear-gradient(135deg, #e11d48, #be123c); }
+    .avatar-terracotta {
+      background: linear-gradient(135deg, var(--color-accent), var(--color-accent));
+    }
+
+    .avatar-teal {
+      background: linear-gradient(135deg, var(--color-accent), var(--color-accent));
+    }
+
+    .avatar-amber {
+      background: linear-gradient(135deg, var(--color-accent), var(--color-accent));
+    }
+
+    .avatar-navy {
+      background: linear-gradient(135deg, var(--color-accent), var(--color-accent));
+    }
+
+    .avatar-sage {
+      background: linear-gradient(135deg, var(--color-accent), var(--color-accent));
+    }
+
+    .avatar-crimson {
+      background: linear-gradient(135deg, var(--color-accent), var(--color-accent));
+    }
 
     /* Empty Search State */
     .search-empty-state {
       display: none;
       text-align: center;
-      padding: 4rem 1.5rem;
+      padding: var(--space-2xl) var(--space-lg);
       background: var(--surface-card);
-      border: 1px dashed var(--border-medium);
+      border: 1px dashed var(--border-light);
       border-radius: var(--radius-lg);
       margin: 2rem 0;
     }
+
     .search-empty-icon {
       font-size: 3rem;
       color: var(--text-muted);
-      margin-bottom: 1rem;
+      margin-bottom: var(--space-md);
       opacity: 0.6;
     }
+
     .search-empty-title {
       font-family: var(--font-serif);
       font-size: 1.6rem;
       color: var(--text-primary);
-      margin-bottom: 0.5rem;
+      margin-bottom: var(--space-xs);
     }
+
     .search-empty-text {
       color: var(--text-secondary);
       font-size: 1rem;
-      margin-bottom: 1.5rem;
+      margin-bottom: var(--space-lg);
     }
+
     .btn-reset-search {
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: var(--space-xs);
       background: var(--accent-primary);
-      color: #ffffff;
+      color: var(--color-paper);
       border: none;
-      padding: 0.65rem 1.5rem;
+      padding: 0.65rem var(--space-lg);
       border-radius: var(--radius-pill);
       font-size: 0.92rem;
       font-weight: 600;
       cursor: pointer;
       transition: background var(--transition-fast);
     }
+
     .btn-reset-search:hover {
       background: var(--accent-primary-hover);
     }
 
     /* Mobile Responsive Header & Nav Drawer */
     @media (max-width: 768px) {
-      .authors-hero-title { font-size: 2.2rem; }
-      .alpha-sticky-container { top: 4.2rem; padding: 0.4rem; }
-      .author-items-grid { grid-template-columns: 1fr; }
-      .spotlight-grid { grid-template-columns: 1fr; }
-      .spotlight-section { padding: 1.5rem; }
-      
-      .mobile-menu-toggle {
-        display: flex !important;
-        align-items: center;
-        justify-content: center;
-        background: none;
-        border: none;
-        font-size: 1.4rem;
-        color: var(--text-primary);
-        cursor: pointer;
-        padding: 0.5rem;
+      .authors-hero-title {
+        font-size: 2.2rem;
       }
-      .header-actions {
-        display: none !important;
+
+      .alpha-sticky-container {
+        top: 4.2rem;
+        padding: 0.4rem;
       }
-      .home-nav-links {
-        position: absolute;
-        top: 100%;
-        left: 0;
-        width: 100%;
-        background: var(--surface-header);
-        backdrop-filter: blur(20px);
-        -webkit-backdrop-filter: blur(20px);
-        border-bottom: 1px solid var(--border-light);
-        display: flex;
-        flex-direction: column;
-        padding: 1.25rem 1.5rem;
-        gap: 1rem;
-        box-shadow: var(--shadow-lg);
-        opacity: 0;
-        visibility: hidden;
-        pointer-events: none;
-        transform: translateY(-8px);
-        transition: all var(--transition-smooth);
-        z-index: 1000;
+
+      .author-items-grid {
+        grid-template-columns: 1fr;
       }
-      .home-nav-links.active {
-        opacity: 1;
-        visibility: visible;
-        pointer-events: auto;
-        transform: translateY(0);
+
+      .spotlight-grid {
+        grid-template-columns: 1fr;
       }
-      .home-nav-links .nav-link {
-        font-size: 1.05rem;
-        padding: 0.4rem 0;
-        color: var(--text-primary);
-        font-weight: 500;
+
+      .spotlight-section {
+        padding: var(--space-lg);
       }
-      .home-nav-links .nav-link.active {
-        color: var(--accent-primary);
-        font-weight: 700;
-      }
-      .mobile-only-cta {
-        display: inline-flex !important;
-        justify-content: center;
-        align-items: center;
-        background: var(--accent-primary);
-        color: #ffffff !important;
-        padding: 0.75rem 1.25rem !important;
-        border-radius: var(--radius-pill);
-        font-weight: 600 !important;
-        margin-top: 0.5rem;
-        text-align: center;
-      }
+
+      /* Author mobile responsive overrides are inherited from src/css/style.css */
     }
   </style>
 </head>
+
 <body class="light-theme home-page page-loaded">
 
   <!-- Header Navigation -->
   <header class="app-header">
     <div class="header-container">
       <a href="/" class="brand-logo" id="brandLogo">
-        <div class="logo-icon"><img src="../data/img/logo.svg" alt="Quotebook Logo" width="36" height="36" class="brand-logo-img"></div>
+        <div class="logo-icon"><img src="../data/img/logo.svg" alt="Quotebook Logo" width="36" height="36"
+            class="brand-logo-img"></div>
         <div class="logo-text">
           <span class="logo-title">Quotebook</span>
           <span class="logo-subtitle" id="quoteCountBadge">Timeless Wisdom &amp; Art</span>
@@ -597,7 +621,8 @@
       </a>
 
       <!-- Burger Menu Toggle Button for Mobile -->
-      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Navigation Menu" aria-expanded="false">
+      <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle Navigation Menu"
+        aria-expanded="false">
         <i class="fa-solid fa-bars-staggered"></i>
       </button>
 
@@ -623,7 +648,7 @@
 
   <!-- Main Container -->
   <main class="main-container authors-page-layout">
-    
+
     <!-- Standard Breadcrumb Navigation -->
     <nav class="breadcrumb-nav" aria-label="Breadcrumb">
       <a href="/"><i class="fa-solid fa-house"></i> Home</a>
@@ -636,16 +661,19 @@
       <div class="authors-badge">
         <i class="fa-solid fa-feather-pointed"></i> Curated Thinkers &amp; Writers
       </div>
-      <h1 class="authors-hero-title">Famous Authors A–Z</h1>
+      <h1 class="authors-hero-title">Famous Authors A to Z</h1>
       <p class="authors-hero-desc">
-        Explore words of enduring wisdom from 103 celebrated philosophers, historical icons, scientists, and novelists across human history.
+        Explore words of enduring wisdom from 103 celebrated philosophers, historical icons, scientists, and novelists
+        across human history.
       </p>
 
       <!-- Search Input -->
       <div class="authors-search-wrap">
         <i class="fa-solid fa-magnifying-glass search-icon-left"></i>
-        <input type="text" id="authorsSearchInput" class="authors-search-input" placeholder="Search authors by name (e.g. Gandhi, Einstein, Jobs)..." autocomplete="off">
-        <button id="clearSearchBtn" class="search-clear-btn" aria-label="Clear Search"><i class="fa-solid fa-xmark"></i></button>
+        <input type="text" id="authorsSearchInput" class="authors-search-input"
+          placeholder="Search authors by name (e.g. Gandhi, Einstein, Jobs)..." autocomplete="off">
+        <button id="clearSearchBtn" class="search-clear-btn" aria-label="Clear Search"><i
+            class="fa-solid fa-xmark"></i></button>
         <div class="search-live-status" id="searchLiveStatus">Showing all 103 authors</div>
       </div>
     </section>
@@ -776,7 +804,7 @@
             <div class="author-card-avatar avatar-terracotta">AP</div>
             <div class="author-card-content">
               <span class="author-card-name">A.D. Posey</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 201 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -785,12 +813,13 @@
             <div class="author-card-avatar avatar-teal">AK</div>
             <div class="author-card-content">
               <span class="author-card-name">Abdul Kalam</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 90 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
           </a>
-          <a href="aberjhani-journey-through-the-power-of-the-rainbow-quotations-from-a-life-made-out-of-poetry.html" class="author-item-card" data-name="aberjhani journey through the power of the rain...">
+          <a href="aberjhani-journey-through-the-power-of-the-rainbow-quotations-from-a-life-made-out-of-poetry.html"
+            class="author-item-card" data-name="aberjhani journey through the power of the rain...">
             <div class="author-card-avatar avatar-amber">AB</div>
             <div class="author-card-content">
               <span class="author-card-name">Aberjhani</span>
@@ -803,7 +832,7 @@
             <div class="author-card-avatar avatar-navy">AL</div>
             <div class="author-card-content">
               <span class="author-card-name">Abraham Lincoln</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 116 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -812,7 +841,7 @@
             <div class="author-card-avatar avatar-sage">AC</div>
             <div class="author-card-content">
               <span class="author-card-name">Albert Camus</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 79 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -821,7 +850,7 @@
             <div class="author-card-avatar avatar-crimson">AE</div>
             <div class="author-card-content">
               <span class="author-card-name">Albert Einstein</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 252 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -830,7 +859,7 @@
             <div class="author-card-avatar avatar-terracotta">AA</div>
             <div class="author-card-content">
               <span class="author-card-name">Ali ibn Abi Talib (R.A)</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 125 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -839,7 +868,7 @@
             <div class="author-card-avatar avatar-teal">AN</div>
             <div class="author-card-content">
               <span class="author-card-name">Amaka Imani Nkosazana</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 62 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -848,12 +877,13 @@
             <div class="author-card-avatar avatar-amber">AK</div>
             <div class="author-card-content">
               <span class="author-card-name">Amit Kalantri</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 109 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
           </a>
-          <a href="amit-ray-nonviolence-the-transforming-power.html" class="author-item-card" data-name="amit ray nonviolence: the transforming power">
+          <a href="amit-ray-nonviolence-the-transforming-power.html" class="author-item-card"
+            data-name="amit ray nonviolence: the transforming power">
             <div class="author-card-avatar avatar-navy">AR</div>
             <div class="author-card-content">
               <span class="author-card-name">Amit Ray</span>
@@ -866,12 +896,13 @@
             <div class="author-card-avatar avatar-sage">AM</div>
             <div class="author-card-content">
               <span class="author-card-name">Amy Leigh Mercree</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 151 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
           </a>
-          <a href="anonymous-holy-bible-king-james-version.html" class="author-item-card" data-name="anonymous holy bible: king james version">
+          <a href="anonymous-holy-bible-king-james-version.html" class="author-item-card"
+            data-name="anonymous holy bible: king james version">
             <div class="author-card-avatar avatar-crimson">AN</div>
             <div class="author-card-content">
               <span class="author-card-name">Anonymous</span>
@@ -884,7 +915,7 @@
             <div class="author-card-avatar avatar-terracotta">AR</div>
             <div class="author-card-content">
               <span class="author-card-name">Aristotle</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 68 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -901,7 +932,7 @@
             <div class="author-card-avatar avatar-teal">BF</div>
             <div class="author-card-content">
               <span class="author-card-name">Benjamin Franklin</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 73 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -910,7 +941,7 @@
             <div class="author-card-avatar avatar-amber">BB</div>
             <div class="author-card-content">
               <span class="author-card-name">Benny Bellamacina</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 61 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -919,7 +950,7 @@
             <div class="author-card-avatar avatar-navy">BD</div>
             <div class="author-card-content">
               <span class="author-card-name">Beryl Dov</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 13170 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -928,7 +959,7 @@
             <div class="author-card-avatar avatar-sage">BT</div>
             <div class="author-card-content">
               <span class="author-card-name">Brian Tracy</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 89 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -937,7 +968,7 @@
             <div class="author-card-avatar avatar-crimson">BU</div>
             <div class="author-card-content">
               <span class="author-card-name">Buddha</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 69 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -954,7 +985,7 @@
             <div class="author-card-avatar avatar-terracotta">CC</div>
             <div class="author-card-content">
               <span class="author-card-name">C. JoyBell C.</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 305 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -963,12 +994,13 @@
             <div class="author-card-avatar avatar-teal">CL</div>
             <div class="author-card-content">
               <span class="author-card-name">C.S. Lewis</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 99 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
           </a>
-          <a href="cassandra-clare-city-of-bones.html" class="author-item-card" data-name="cassandra clare city of bones">
+          <a href="cassandra-clare-city-of-bones.html" class="author-item-card"
+            data-name="cassandra clare city of bones">
             <div class="author-card-avatar avatar-amber">CC</div>
             <div class="author-card-content">
               <span class="author-card-name">Cassandra Clare</span>
@@ -981,7 +1013,7 @@
             <div class="author-card-avatar avatar-navy">CO</div>
             <div class="author-card-content">
               <span class="author-card-name">Confucius</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 101 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -989,8 +1021,8 @@
           <a href="criss-jami-killosophy.html" class="author-item-card" data-name="criss jami,  killosophy ">
             <div class="author-card-avatar avatar-sage">CK</div>
             <div class="author-card-content">
-              <span class="author-card-name">Criss Jami,  Killosophy</span>
-              
+              <span class="author-card-name">Criss Jami, Killosophy</span>
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 324 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1003,7 +1035,8 @@
           <span class="alpha-group-meta">6 Authors</span>
         </div>
         <div class="author-items-grid">
-          <a href="dashama-konah-gordon-journey-to-joyful-transform-your-life-with-pranashama-yoga.html" class="author-item-card" data-name="dashama konah gordon journey to joyful: transform your lif...">
+          <a href="dashama-konah-gordon-journey-to-joyful-transform-your-life-with-pranashama-yoga.html"
+            class="author-item-card" data-name="dashama konah gordon journey to joyful: transform your lif...">
             <div class="author-card-avatar avatar-crimson">DG</div>
             <div class="author-card-content">
               <span class="author-card-name">Dashama Konah Gordon</span>
@@ -1016,7 +1049,7 @@
             <div class="author-card-avatar avatar-terracotta">DK</div>
             <div class="author-card-content">
               <span class="author-card-name">De philosopher Dj Kyos</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 56 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1025,7 +1058,7 @@
             <div class="author-card-avatar avatar-teal">DM</div>
             <div class="author-card-content">
               <span class="author-card-name">Debasish Mridha</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 2953 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1034,7 +1067,7 @@
             <div class="author-card-avatar avatar-amber">DC</div>
             <div class="author-card-content">
               <span class="author-card-name">Deepak Chopra</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 55 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1043,7 +1076,7 @@
             <div class="author-card-avatar avatar-navy">DS</div>
             <div class="author-card-content">
               <span class="author-card-name">Dejan Stojanovic</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 110 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1052,7 +1085,7 @@
             <div class="author-card-avatar avatar-sage">DS</div>
             <div class="author-card-content">
               <span class="author-card-name">Dr. Seuss</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 55 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1069,7 +1102,7 @@
             <div class="author-card-avatar avatar-crimson">EP</div>
             <div class="author-card-content">
               <span class="author-card-name">Edgar Allan Poe</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 58 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1078,7 +1111,7 @@
             <div class="author-card-avatar avatar-terracotta">ED</div>
             <div class="author-card-content">
               <span class="author-card-name">Emily Dickinson</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 56 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1087,7 +1120,7 @@
             <div class="author-card-avatar avatar-teal">EH</div>
             <div class="author-card-content">
               <span class="author-card-name">Ernest Hemingway</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 59 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1104,7 +1137,7 @@
             <div class="author-card-avatar avatar-amber">FN</div>
             <div class="author-card-content">
               <span class="author-card-name">Friedrich Nietzsche</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 144 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1121,7 +1154,7 @@
             <div class="author-card-avatar avatar-navy">GF</div>
             <div class="author-card-content">
               <span class="author-card-name">Gary L. Francione</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 57 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1130,7 +1163,7 @@
             <div class="author-card-avatar avatar-sage">GS</div>
             <div class="author-card-content">
               <span class="author-card-name">George Bernard Shaw</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 55 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1139,7 +1172,7 @@
             <div class="author-card-avatar avatar-crimson">GC</div>
             <div class="author-card-content">
               <span class="author-card-name">George Carlin</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 66 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1156,7 +1189,7 @@
             <div class="author-card-avatar avatar-terracotta">HK</div>
             <div class="author-card-content">
               <span class="author-card-name">Helen Keller</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 64 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1165,7 +1198,7 @@
             <div class="author-card-avatar avatar-teal">HT</div>
             <div class="author-card-content">
               <span class="author-card-name">Henry David Thoreau</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 67 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1182,7 +1215,7 @@
             <div class="author-card-avatar avatar-amber">IA</div>
             <div class="author-card-content">
               <span class="author-card-name">Israelmore Ayivor</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 68 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1195,7 +1228,8 @@
           <span class="alpha-group-meta">17 Authors</span>
         </div>
         <div class="author-items-grid">
-          <a href="j-k-rowling-harry-potter-and-the-deathly-hallows.html" class="author-item-card" data-name="j.k. rowling harry potter and the deathly hallows">
+          <a href="j-k-rowling-harry-potter-and-the-deathly-hallows.html" class="author-item-card"
+            data-name="j.k. rowling harry potter and the deathly hallows">
             <div class="author-card-avatar avatar-navy">JR</div>
             <div class="author-card-content">
               <span class="author-card-name">J.K. Rowling</span>
@@ -1204,7 +1238,8 @@
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
           </a>
-          <a href="jaachynma-n-e-agu-the-prince-and-the-pauper.html" class="author-item-card" data-name="jaachynma n.e. agu the prince and the pauper">
+          <a href="jaachynma-n-e-agu-the-prince-and-the-pauper.html" class="author-item-card"
+            data-name="jaachynma n.e. agu the prince and the pauper">
             <div class="author-card-avatar avatar-sage">JA</div>
             <div class="author-card-content">
               <span class="author-card-name">Jaachynma N.E. Agu</span>
@@ -1213,7 +1248,8 @@
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
           </a>
-          <a href="jarod-kintz-a-story-that-talks-about-talking-is-like-chatter-to-chattering-teeth-and-every-set-of-dentures-can-attest-to-the-fact-that-no.html" class="author-item-card" data-name="jarod kintz a story that talks about talking is l...">
+          <a href="jarod-kintz-a-story-that-talks-about-talking-is-like-chatter-to-chattering-teeth-and-every-set-of-dentures-can-attest-to-the-fact-that-no.html"
+            class="author-item-card" data-name="jarod kintz a story that talks about talking is l...">
             <div class="author-card-avatar avatar-crimson">JK</div>
             <div class="author-card-content">
               <span class="author-card-name">Jarod Kintz</span>
@@ -1222,7 +1258,8 @@
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
           </a>
-          <a href="jarod-kintz-at-even-one-penny-this-book-would-be-overpriced-in-fact-free-is-too-expensive-because-you-d-still-waste-time-by-reading-it.html" class="author-item-card" data-name="jarod kintz at even one penny, this book would be...">
+          <a href="jarod-kintz-at-even-one-penny-this-book-would-be-overpriced-in-fact-free-is-too-expensive-because-you-d-still-waste-time-by-reading-it.html"
+            class="author-item-card" data-name="jarod kintz at even one penny, this book would be...">
             <div class="author-card-avatar avatar-terracotta">JK</div>
             <div class="author-card-content">
               <span class="author-card-name">Jarod Kintz</span>
@@ -1231,7 +1268,8 @@
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
           </a>
-          <a href="jarod-kintz-it-occurred-to-me.html" class="author-item-card" data-name="jarod kintz it occurred to me">
+          <a href="jarod-kintz-it-occurred-to-me.html" class="author-item-card"
+            data-name="jarod kintz it occurred to me">
             <div class="author-card-avatar avatar-teal">JK</div>
             <div class="author-card-content">
               <span class="author-card-name">Jarod Kintz</span>
@@ -1240,7 +1278,8 @@
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
           </a>
-          <a href="jarod-kintz-love-quotes-for-the-ages-specifically-ages-18-81.html" class="author-item-card" data-name="jarod kintz love quotes for the ages. specificall...">
+          <a href="jarod-kintz-love-quotes-for-the-ages-specifically-ages-18-81.html" class="author-item-card"
+            data-name="jarod kintz love quotes for the ages. specificall...">
             <div class="author-card-avatar avatar-amber">JK</div>
             <div class="author-card-content">
               <span class="author-card-name">Jarod Kintz</span>
@@ -1249,7 +1288,8 @@
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
           </a>
-          <a href="jarod-kintz-this-book-has-no-title.html" class="author-item-card" data-name="jarod kintz this book has no title">
+          <a href="jarod-kintz-this-book-has-no-title.html" class="author-item-card"
+            data-name="jarod kintz this book has no title">
             <div class="author-card-avatar avatar-navy">JK</div>
             <div class="author-card-content">
               <span class="author-card-name">Jarod Kintz</span>
@@ -1258,7 +1298,8 @@
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
           </a>
-          <a href="jarod-kintz-this-book-is-not-for-sale.html" class="author-item-card" data-name="jarod kintz this book is not for sale">
+          <a href="jarod-kintz-this-book-is-not-for-sale.html" class="author-item-card"
+            data-name="jarod kintz this book is not for sale">
             <div class="author-card-avatar avatar-sage">JK</div>
             <div class="author-card-content">
               <span class="author-card-name">Jarod Kintz</span>
@@ -1267,7 +1308,8 @@
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
           </a>
-          <a href="jarod-kintz-write-like-no-one-is-reading-3.html" class="author-item-card" data-name="jarod kintz write like no one is reading 3">
+          <a href="jarod-kintz-write-like-no-one-is-reading-3.html" class="author-item-card"
+            data-name="jarod kintz write like no one is reading 3">
             <div class="author-card-avatar avatar-crimson">JK</div>
             <div class="author-card-content">
               <span class="author-card-name">Jarod Kintz</span>
@@ -1279,17 +1321,18 @@
           <a href="jarod-kintz-3-33.html" class="author-item-card" data-name="jarod kintz,  $3.33 ">
             <div class="author-card-avatar avatar-terracotta">J3</div>
             <div class="author-card-content">
-              <span class="author-card-name">Jarod Kintz,  $3.33</span>
-              
+              <span class="author-card-name">Jarod Kintz, $3.33</span>
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 59 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
           </a>
-          <a href="jennifer-elisabeth-born-ready-unleash-your-inner-dream-girl.html" class="author-item-card" data-name="jennifer elisabeth born ready: unleash your inner dream ...">
+          <a href="jennifer-elisabeth-born-ready-unleash-your-inner-dream-girl.html" class="author-item-card"
+            data-name="jennifer elisabeth born ready: unleash your inner dream ...">
             <div class="author-card-avatar avatar-teal">JE</div>
             <div class="author-card-content">
               <span class="author-card-name">Jennifer Elisabeth</span>
-              <span class="author-subtext">Born Ready: Unleash Your Inner Dream ...</span>
+              <span class="author-subtext">Born Ready: Explore Your Inner Dream ...</span>
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 138 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1298,12 +1341,13 @@
             <div class="author-card-avatar avatar-amber">JE</div>
             <div class="author-card-content">
               <span class="author-card-name">Jennifer Elisabeth</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 115 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
           </a>
-          <a href="jess-c-scott-eyeleash-a-blog-novel.html" class="author-item-card" data-name="jess c. scott eyeleash: a blog novel">
+          <a href="jess-c-scott-eyeleash-a-blog-novel.html" class="author-item-card"
+            data-name="jess c. scott eyeleash: a blog novel">
             <div class="author-card-avatar avatar-navy">JS</div>
             <div class="author-card-content">
               <span class="author-card-name">Jess C. Scott</span>
@@ -1316,12 +1360,13 @@
             <div class="author-card-avatar avatar-sage">JG</div>
             <div class="author-card-content">
               <span class="author-card-name">Johann Wolfgang von Goethe</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 67 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
           </a>
-          <a href="john-green-looking-for-alaska.html" class="author-item-card" data-name="john green looking for alaska">
+          <a href="john-green-looking-for-alaska.html" class="author-item-card"
+            data-name="john green looking for alaska">
             <div class="author-card-avatar avatar-crimson">JG</div>
             <div class="author-card-content">
               <span class="author-card-name">John Green</span>
@@ -1330,7 +1375,8 @@
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
           </a>
-          <a href="john-green-the-fault-in-our-stars.html" class="author-item-card" data-name="john green the fault in our stars">
+          <a href="john-green-the-fault-in-our-stars.html" class="author-item-card"
+            data-name="john green the fault in our stars">
             <div class="author-card-avatar avatar-terracotta">JG</div>
             <div class="author-card-content">
               <span class="author-card-name">John Green</span>
@@ -1343,7 +1389,7 @@
             <div class="author-card-avatar avatar-teal">JL</div>
             <div class="author-card-content">
               <span class="author-card-name">John Lennon</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 61 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1360,7 +1406,7 @@
             <div class="author-card-avatar avatar-amber">KL</div>
             <div class="author-card-content">
               <span class="author-card-name">Karl Lagerfeld</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 100 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1369,7 +1415,7 @@
             <div class="author-card-avatar avatar-navy">KV</div>
             <div class="author-card-content">
               <span class="author-card-name">Kurt Vonnegut</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 58 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1386,7 +1432,7 @@
             <div class="author-card-avatar avatar-sage">LA</div>
             <div class="author-card-content">
               <span class="author-card-name">Lailah Gifty Akita</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 141 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1395,7 +1441,7 @@
             <div class="author-card-avatar avatar-crimson">LT</div>
             <div class="author-card-content">
               <span class="author-card-name">Lao Tzu</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 80 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1412,12 +1458,13 @@
             <div class="author-card-avatar avatar-terracotta">MG</div>
             <div class="author-card-content">
               <span class="author-card-name">Mahatma Gandhi</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 112 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
           </a>
-          <a href="mandy-hale-the-single-woman-life-love-and-a-dash-of-sass.html" class="author-item-card" data-name="mandy hale the single woman: life, love, and a d...">
+          <a href="mandy-hale-the-single-woman-life-love-and-a-dash-of-sass.html" class="author-item-card"
+            data-name="mandy hale the single woman: life, love, and a d...">
             <div class="author-card-avatar avatar-teal">MH</div>
             <div class="author-card-content">
               <span class="author-card-name">Mandy Hale</span>
@@ -1430,7 +1477,7 @@
             <div class="author-card-avatar avatar-amber">MM</div>
             <div class="author-card-content">
               <span class="author-card-name">Marilyn Monroe</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 76 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1439,7 +1486,7 @@
             <div class="author-card-avatar avatar-navy">MT</div>
             <div class="author-card-content">
               <span class="author-card-name">Mark Twain</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 187 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1448,7 +1495,7 @@
             <div class="author-card-avatar avatar-sage">MA</div>
             <div class="author-card-content">
               <span class="author-card-name">Maya Angelou</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 110 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1457,7 +1504,7 @@
             <div class="author-card-avatar avatar-crimson">MT</div>
             <div class="author-card-content">
               <span class="author-card-name">Mother Teresa</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 72 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1466,7 +1513,7 @@
             <div class="author-card-avatar avatar-terracotta">MA</div>
             <div class="author-card-content">
               <span class="author-card-name">Muhammad Ali</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 161 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1483,7 +1530,7 @@
             <div class="author-card-avatar avatar-teal">NH</div>
             <div class="author-card-content">
               <span class="author-card-name">Napoleon Hill</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 55 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1500,7 +1547,7 @@
             <div class="author-card-avatar avatar-amber">OW</div>
             <div class="author-card-content">
               <span class="author-card-name">Oprah Winfrey</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 62 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1509,7 +1556,7 @@
             <div class="author-card-avatar avatar-navy">OW</div>
             <div class="author-card-content">
               <span class="author-card-name">Oscar Wilde</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 171 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1526,7 +1573,7 @@
             <div class="author-card-avatar avatar-sage">PP</div>
             <div class="author-card-content">
               <span class="author-card-name">Pablo Picasso</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> View Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1535,7 +1582,7 @@
             <div class="author-card-avatar avatar-crimson">PC</div>
             <div class="author-card-content">
               <span class="author-card-name">Paulo Coelho</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 69 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1553,7 +1600,7 @@
             <div class="author-card-avatar avatar-teal">PL</div>
             <div class="author-card-content">
               <span class="author-card-name">Plato</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 60 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1570,7 +1617,7 @@
             <div class="author-card-avatar avatar-amber">RE</div>
             <div class="author-card-content">
               <span class="author-card-name">Ralph Waldo Emerson</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 142 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1579,7 +1626,7 @@
             <div class="author-card-avatar avatar-navy">RD</div>
             <div class="author-card-content">
               <span class="author-card-name">Robert M. Drake</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 198 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1588,7 +1635,7 @@
             <div class="author-card-avatar avatar-sage">RP</div>
             <div class="author-card-content">
               <span class="author-card-name">Roman Payne</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 89 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1597,7 +1644,7 @@
             <div class="author-card-avatar avatar-crimson">RU</div>
             <div class="author-card-content">
               <span class="author-card-name">Rumi</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 285 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1610,7 +1657,8 @@
           <span class="alpha-group-meta">16 Authors</span>
         </div>
         <div class="author-items-grid">
-          <a href="santosh-kalwar-quote-me-everyday.html" class="author-item-card" data-name="santosh kalwar quote me everyday">
+          <a href="santosh-kalwar-quote-me-everyday.html" class="author-item-card"
+            data-name="santosh kalwar quote me everyday">
             <div class="author-card-avatar avatar-terracotta">SK</div>
             <div class="author-card-content">
               <span class="author-card-name">Santosh Kalwar</span>
@@ -1623,7 +1671,7 @@
             <div class="author-card-avatar avatar-teal">SK</div>
             <div class="author-card-content">
               <span class="author-card-name">Santosh Kalwar</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 134 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1632,12 +1680,13 @@
             <div class="author-card-avatar avatar-amber">SA</div>
             <div class="author-card-content">
               <span class="author-card-name">Shannon L. Alder</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 268 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
           </a>
-          <a href="stephen-chbosky-the-perks-of-being-a-wallflower.html" class="author-item-card" data-name="stephen chbosky the perks of being a wallflower">
+          <a href="stephen-chbosky-the-perks-of-being-a-wallflower.html" class="author-item-card"
+            data-name="stephen chbosky the perks of being a wallflower">
             <div class="author-card-avatar avatar-navy">SC</div>
             <div class="author-card-content">
               <span class="author-card-name">Stephen Chbosky</span>
@@ -1650,12 +1699,13 @@
             <div class="author-card-avatar avatar-sage">SK</div>
             <div class="author-card-content">
               <span class="author-card-name">Stephen King</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 55 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
           </a>
-          <a href="stephen-richards-cosmic-ordering-guide.html" class="author-item-card" data-name="stephen richards cosmic ordering guide">
+          <a href="stephen-richards-cosmic-ordering-guide.html" class="author-item-card"
+            data-name="stephen richards cosmic ordering guide">
             <div class="author-card-avatar avatar-crimson">SR</div>
             <div class="author-card-content">
               <span class="author-card-name">Stephen Richards</span>
@@ -1664,7 +1714,8 @@
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
           </a>
-          <a href="stephen-richards-cosmic-ordering-you-can-be-successful.html" class="author-item-card" data-name="stephen richards cosmic ordering: you can be successful">
+          <a href="stephen-richards-cosmic-ordering-you-can-be-successful.html" class="author-item-card"
+            data-name="stephen richards cosmic ordering: you can be successful">
             <div class="author-card-avatar avatar-terracotta">SR</div>
             <div class="author-card-content">
               <span class="author-card-name">Stephen Richards</span>
@@ -1673,7 +1724,8 @@
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
           </a>
-          <a href="stephen-richards-think-your-way-to-success-let-your-dreams-run-free.html" class="author-item-card" data-name="stephen richards think your way to success: let your d...">
+          <a href="stephen-richards-think-your-way-to-success-let-your-dreams-run-free.html" class="author-item-card"
+            data-name="stephen richards think your way to success: let your d...">
             <div class="author-card-avatar avatar-teal">SR</div>
             <div class="author-card-content">
               <span class="author-card-name">Stephen Richards</span>
@@ -1686,12 +1738,13 @@
             <div class="author-card-avatar avatar-amber">SR</div>
             <div class="author-card-content">
               <span class="author-card-name">Stephen Richards</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 213 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
           </a>
-          <a href="steve-backley-the-champion-in-all-of-us-12-rules-for-success.html" class="author-item-card" data-name="steve backley the champion in all of us: 12 rules f...">
+          <a href="steve-backley-the-champion-in-all-of-us-12-rules-for-success.html" class="author-item-card"
+            data-name="steve backley the champion in all of us: 12 rules f...">
             <div class="author-card-avatar avatar-navy">SB</div>
             <div class="author-card-content">
               <span class="author-card-name">Steve Backley</span>
@@ -1704,12 +1757,13 @@
             <div class="author-card-avatar avatar-sage">SJ</div>
             <div class="author-card-content">
               <span class="author-card-name">Steve Jobs</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 56 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
           </a>
-          <a href="steve-maraboli-life-the-truth-and-being-free.html" class="author-item-card" data-name="steve maraboli life, the truth, and being free">
+          <a href="steve-maraboli-life-the-truth-and-being-free.html" class="author-item-card"
+            data-name="steve maraboli life, the truth, and being free">
             <div class="author-card-avatar avatar-crimson">SM</div>
             <div class="author-card-content">
               <span class="author-card-name">Steve Maraboli</span>
@@ -1718,7 +1772,8 @@
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
           </a>
-          <a href="steve-maraboli-unapologetically-you-reflections-on-life-and-the-human-experience.html" class="author-item-card" data-name="steve maraboli unapologetically you: reflections on ...">
+          <a href="steve-maraboli-unapologetically-you-reflections-on-life-and-the-human-experience.html"
+            class="author-item-card" data-name="steve maraboli unapologetically you: reflections on ...">
             <div class="author-card-avatar avatar-terracotta">SM</div>
             <div class="author-card-content">
               <span class="author-card-name">Steve Maraboli</span>
@@ -1731,12 +1786,13 @@
             <div class="author-card-avatar avatar-teal">SM</div>
             <div class="author-card-content">
               <span class="author-card-name">Steve Maraboli</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 79 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
           </a>
-          <a href="sujit-lalwani-life-simplified.html" class="author-item-card" data-name="sujit lalwani life simplified!">
+          <a href="sujit-lalwani-life-simplified.html" class="author-item-card"
+            data-name="sujit lalwani life simplified!">
             <div class="author-card-avatar avatar-amber">SL</div>
             <div class="author-card-content">
               <span class="author-card-name">Sujit Lalwani</span>
@@ -1745,7 +1801,8 @@
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
           </a>
-          <a href="suzy-kassem-rise-up-and-salute-the-sun-the-writings-of-suzy-kassem.html" class="author-item-card" data-name="suzy kassem rise up and salute the sun: the writi...">
+          <a href="suzy-kassem-rise-up-and-salute-the-sun-the-writings-of-suzy-kassem.html" class="author-item-card"
+            data-name="suzy kassem rise up and salute the sun: the writi...">
             <div class="author-card-avatar avatar-navy">SK</div>
             <div class="author-card-content">
               <span class="author-card-name">Suzy Kassem</span>
@@ -1762,7 +1819,8 @@
           <span class="alpha-group-meta">3 Authors</span>
         </div>
         <div class="author-items-grid">
-          <a href="t-f-hodge-from-within-i-rise-spiritual-triumph-over-death-and-conscious-encounters-with-the-divine-presence.html" class="author-item-card" data-name="t.f. hodge from within i rise: spiritual triumph...">
+          <a href="t-f-hodge-from-within-i-rise-spiritual-triumph-over-death-and-conscious-encounters-with-the-divine-presence.html"
+            class="author-item-card" data-name="t.f. hodge from within i rise: spiritual triumph...">
             <div class="author-card-avatar avatar-sage">TH</div>
             <div class="author-card-content">
               <span class="author-card-name">T.F. Hodge</span>
@@ -1775,12 +1833,13 @@
             <div class="author-card-avatar avatar-crimson">TJ</div>
             <div class="author-card-content">
               <span class="author-card-name">Thomas Jefferson</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 63 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
           </a>
-          <a href="toba-beta-my-ancestor-was-an-ancient-astronaut.html" class="author-item-card" data-name="toba beta my ancestor was an ancient astronaut">
+          <a href="toba-beta-my-ancestor-was-an-ancient-astronaut.html" class="author-item-card"
+            data-name="toba beta my ancestor was an ancient astronaut">
             <div class="author-card-avatar avatar-terracotta">TB</div>
             <div class="author-card-content">
               <span class="author-card-name">Toba Beta</span>
@@ -1801,7 +1860,7 @@
             <div class="author-card-avatar avatar-teal">UA</div>
             <div class="author-card-content">
               <span class="author-card-name">Umar ibn Al-Khattab (R.A)</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 83 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1818,7 +1877,7 @@
             <div class="author-card-avatar avatar-amber">VH</div>
             <div class="author-card-content">
               <span class="author-card-name">Victor Hugo</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 61 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1827,7 +1886,7 @@
             <div class="author-card-avatar avatar-navy">VO</div>
             <div class="author-card-content">
               <span class="author-card-name">Voltaire</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 56 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1844,7 +1903,7 @@
             <div class="author-card-avatar avatar-sage">WS</div>
             <div class="author-card-content">
               <span class="author-card-name">William Shakespeare</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 71 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1853,7 +1912,7 @@
             <div class="author-card-avatar avatar-crimson">WC</div>
             <div class="author-card-content">
               <span class="author-card-name">Winston S. Churchill</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 59 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1862,7 +1921,7 @@
             <div class="author-card-avatar avatar-terracotta">WA</div>
             <div class="author-card-content">
               <span class="author-card-name">Woody Allen</span>
-              
+
               <span class="author-card-count"><i class="fa-solid fa-quote-left"></i> 59 Quotes</span>
             </div>
             <div class="author-card-arrow"><i class="fa-solid fa-chevron-right"></i></div>
@@ -1878,15 +1937,17 @@
     <div class="footer-container">
       <div class="footer-brand">
         <div class="brand-logo">
-          <div class="logo-icon"><img src="../data/img/logo.svg" alt="Quotebook Logo" width="36" height="36" class="brand-logo-img"></div>
+          <div class="logo-icon"><img src="../data/img/logo.svg" alt="Quotebook Logo" width="36" height="36"
+              class="brand-logo-img"></div>
           <span class="logo-title">Quotebook</span>
         </div>
-        <p>A modern editorial web application for discovering quotes, listening aloud, and generating canvas posters with Pixabay photography.</p>
+        <p>A modern editorial web application for discovering quotes, listening aloud, and generating canvas posters
+          with Pixabay photography.</p>
       </div>
 
       <div class="footer-links">
         <div class="footer-col">
-          <h4>Navigation</h4>
+          <h3>Navigation</h3>
           <a href="/">Home</a>
           <a href="../quotes.html">Quotes Library</a>
           <a href="/quotes/">Browse Categories</a>
@@ -1897,7 +1958,7 @@
         </div>
 
         <div class="footer-col">
-          <h4>Popular Topics</h4>
+          <h3>Popular Topics</h3>
           <a href="mahatma-gandhi.html">Mahatma Gandhi</a>
           <a href="albert-einstein.html">Albert Einstein</a>
           <a href="../quotes/popular-quotes.html">Popular Quotes</a>
@@ -1961,7 +2022,7 @@
       function performSearch() {
         const q = searchInput.value.toLowerCase().trim();
         clearBtn.style.display = q ? 'block' : 'none';
-        
+
         let matchCount = 0;
 
         if (q) {
@@ -1973,7 +2034,7 @@
         groups.forEach(group => {
           let groupVisible = 0;
           const groupCards = group.querySelectorAll('.author-item-card');
-          
+
           groupCards.forEach(card => {
             const name = card.getAttribute('data-name');
             if (!q || name.includes(q)) {
@@ -2021,7 +2082,7 @@
       alphaPills.forEach(pill => {
         pill.addEventListener('click', () => {
           const letter = pill.getAttribute('data-letter');
-          
+
           alphaPills.forEach(p => p.classList.remove('active'));
           pill.classList.add('active');
 
@@ -2066,4 +2127,5 @@
     });
   </script>
 </body>
+
 </html>

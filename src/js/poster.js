@@ -23,6 +23,12 @@ class PosterStudio {
       '4:5': { width: 1080, height: 1350 },
       '16:9': { width: 1920, height: 1080 }
     };
+
+    if (typeof document !== 'undefined' && document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(() => {
+        if (this.canvas) this.render();
+      });
+    }
   }
 
   setQuote(text, author, category) {
@@ -64,6 +70,11 @@ class PosterStudio {
   setFont(fontFamily) {
     this.fontFamily = fontFamily;
     this.render();
+    if (typeof document !== 'undefined' && document.fonts && document.fonts.load) {
+      document.fonts.load(`600 48px "${fontFamily}"`).then(() => {
+        if (this.fontFamily === fontFamily) this.render();
+      }).catch(() => {});
+    }
   }
 
   setRatio(ratio) {
@@ -127,25 +138,26 @@ class PosterStudio {
 
   drawOverlay(w, h) {
     this.ctx.save();
+    const hasPhoto = Boolean(this.bgImage);
     
     switch (this.overlayType) {
       case 'light-glass':
-        this.ctx.fillStyle = 'rgba(250, 246, 240, 0.90)'; // --paper-50 at high opacity
+        this.ctx.fillStyle = hasPhoto ? 'rgba(250, 246, 240, 0.76)' : 'rgba(250, 246, 240, 0.90)';
         break;
       case 'warm-sun': // Terracotta Warm
-        this.ctx.fillStyle = 'rgba(243, 220, 201, 0.88)'; // --orange-100 at 88%
+        this.ctx.fillStyle = hasPhoto ? 'rgba(243, 220, 201, 0.78)' : 'rgba(243, 220, 201, 0.88)';
         break;
       case 'soft-rose': // Soft Clay
-        this.ctx.fillStyle = 'rgba(227, 165, 121, 0.50)'; // desaturated tint of --orange-300
+        this.ctx.fillStyle = hasPhoto ? 'rgba(227, 165, 121, 0.72)' : 'rgba(227, 165, 121, 0.50)';
         break;
       case 'serene-teal': // Serene Teal
-        this.ctx.fillStyle = 'rgba(217, 237, 234, 0.88)'; // --teal-100 at 88%
+        this.ctx.fillStyle = hasPhoto ? 'rgba(217, 237, 234, 0.78)' : 'rgba(217, 237, 234, 0.88)';
         break;
       case 'dark-contrast':
-        this.ctx.fillStyle = 'rgba(33, 29, 26, 0.92)'; // --ink-900 at 92%
+        this.ctx.fillStyle = hasPhoto ? 'rgba(33, 29, 26, 0.74)' : 'rgba(33, 29, 26, 0.92)';
         break;
       default:
-        this.ctx.fillStyle = 'rgba(250, 246, 240, 0.90)';
+        this.ctx.fillStyle = hasPhoto ? 'rgba(250, 246, 240, 0.76)' : 'rgba(250, 246, 240, 0.90)';
     }
 
     this.ctx.fillRect(0, 0, w, h);
@@ -188,7 +200,7 @@ class PosterStudio {
     }
     
     // Top Logo / Brand Watermark
-    this.ctx.font = `600 20px 'Outfit', sans-serif`;
+    this.ctx.font = `600 20px 'Epilogue', sans-serif`;
     this.ctx.fillStyle = isDark ? '#E3A579' : '#C1592C'; // --orange-300 on Dark, --orange-600 on Light
     this.ctx.textAlign = 'center';
     this.ctx.fillText('Q U O T E B O O K   S T U D I O', w / 2, 130);
@@ -207,23 +219,35 @@ class PosterStudio {
     const primaryColor = isDark ? '#fafaf9' : '#1b1e24';
     const secondaryColor = isDark ? '#d6d3d1' : '#4a4e58';
 
-    // Calculate Font Size based on text length and canvas width
-    const text = `“${this.quote.text}”`;
+    // Avoid double quotes if user already wrapped their quote in quotation marks
+    const rawText = String(this.quote.text || '').trim();
+    const alreadyQuoted = (rawText.startsWith('“') && rawText.endsWith('”')) ||
+      (rawText.startsWith('"') && rawText.endsWith('"'));
+    const text = rawText ? (alreadyQuoted ? rawText : `“${rawText}”`) : '“Your custom quote here...”';
+
     let fontSize = 52;
     if (text.length > 200) fontSize = 36;
     else if (text.length > 120) fontSize = 44;
 
-    this.ctx.font = `600 ${fontSize}px '${this.fontFamily}', Georgia, serif`;
+    const maxTextWidth = w - 240;
+    const maxTextAreaHeight = h - 380; // Reserve space for studio header, author, and category tag
+    let lines = [];
+    let lineHeight = fontSize * 1.45;
+
+    while (fontSize >= 22) {
+      this.ctx.font = `600 ${fontSize}px '${this.fontFamily}', Georgia, serif`;
+      lines = this.wrapText(text, maxTextWidth);
+      lineHeight = fontSize * 1.45;
+      if (lines.length * lineHeight <= maxTextAreaHeight) break;
+      fontSize -= 2;
+    }
+
     this.ctx.fillStyle = primaryColor;
     this.ctx.textAlign = 'center';
     this.ctx.textBaseline = 'middle';
 
-    const maxTextWidth = w - 240;
-    const lines = this.wrapText(text, maxTextWidth);
-    const lineHeight = fontSize * 1.45;
     const totalTextHeight = lines.length * lineHeight;
-    
-    let startY = (h / 2) - (totalTextHeight / 2) + 20;
+    let startY = (h / 2) - (totalTextHeight / 2) + 10;
 
     lines.forEach((line) => {
       this.ctx.fillText(line, w / 2, startY);
@@ -231,37 +255,51 @@ class PosterStudio {
     });
 
     // Author Attribution
-    this.ctx.font = `600 28px 'Outfit', sans-serif`;
-    this.ctx.fillStyle = secondaryColor;
-    this.ctx.fillText(`— ${this.quote.author}`, w / 2, startY + 45);
+    const authorText = String(this.quote.author || '').trim();
+    if (authorText) {
+      this.ctx.font = `600 28px 'Epilogue', sans-serif`;
+      this.ctx.fillStyle = secondaryColor;
+      this.ctx.fillText(authorText, w / 2, Math.min(startY + 40, h - 185));
+    }
 
     // Category Tag at bottom
-    if (this.quote.category) {
-      this.ctx.font = `500 18px 'Outfit', sans-serif`;
+    const catText = String(this.quote.category || '').trim();
+    if (catText) {
+      this.ctx.font = `600 18px 'Epilogue', sans-serif`;
       this.ctx.fillStyle = isDark ? '#E3A579' : '#8C3D1D'; // --orange-300 on Dark, --orange-700 on Light
-      this.ctx.fillText(this.quote.category.toUpperCase(), w / 2, h - 130);
+      this.ctx.fillText(catText.toUpperCase(), w / 2, h - 130);
     }
 
     this.ctx.restore();
   }
 
   wrapText(text, maxWidth) {
-    const words = text.split(' ');
+    const paragraphs = String(text || '').split(/\r?\n/);
     const lines = [];
-    let currentLine = words[0];
 
-    for (let i = 1; i < words.length; i++) {
-      const word = words[i];
-      const width = this.ctx.measureText(currentLine + " " + word).width;
-      if (width < maxWidth) {
-        currentLine += " " + word;
-      } else {
-        lines.push(currentLine);
-        currentLine = word;
+    paragraphs.forEach((para) => {
+      const trimmed = para.trim();
+      if (!trimmed) {
+        lines.push('');
+        return;
       }
-    }
-    lines.push(currentLine);
-    return lines;
+      const words = trimmed.split(/\s+/);
+      let currentLine = words[0] || '';
+
+      for (let i = 1; i < words.length; i++) {
+        const word = words[i];
+        const width = this.ctx.measureText(currentLine + ' ' + word).width;
+        if (width < maxWidth) {
+          currentLine += ' ' + word;
+        } else {
+          lines.push(currentLine);
+          currentLine = word;
+        }
+      }
+      if (currentLine) lines.push(currentLine);
+    });
+
+    return lines.length > 0 ? lines : [''];
   }
 
   downloadPNG(filename = 'quotebook-poster.png') {

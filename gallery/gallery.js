@@ -55,6 +55,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     
     function applyGallerySearch(term) {
       const normalized = term.trim().toLowerCase();
+      if (clearBtn) clearBtn.classList.toggle('active', normalized.length > 0);
 
       if (!normalized) {
         galleryFilteredQuotes = null;
@@ -75,7 +76,10 @@ document.addEventListener('DOMContentLoaded', async () => {
     const clearBtn = document.getElementById('galleryClearSearchBtn');
 
     if (searchInput) {
-      searchInput.addEventListener('input', () => applyGallerySearch(searchInput.value));
+      searchInput.addEventListener('input', () => {
+        if (drawerSearchInput) drawerSearchInput.value = searchInput.value;
+        applyGallerySearch(searchInput.value);
+      });
     }
 
     if (drawerSearchInput) {
@@ -138,6 +142,14 @@ document.addEventListener('DOMContentLoaded', async () => {
 
 function renderNextChunk(grid, loadMoreContainer) {
   const sourceList = galleryFilteredQuotes !== null ? galleryFilteredQuotes : allGalleryQuotes;
+  if (sourceList.length === 0 && currentRenderIndex === 0) {
+    grid.innerHTML = `<div class="loading-state" style="grid-column:1/-1; text-align:center; padding:3rem 1rem; color:var(--text-muted);">
+      <i class="fa-solid fa-magnifying-glass" style="font-size:1.5rem; margin-bottom:0.5rem; display:block;"></i>
+      No posters found matching your search.
+    </div>`;
+    loadMoreContainer.style.display = 'none';
+    return;
+  }
   const nextChunk = sourceList.slice(currentRenderIndex, currentRenderIndex + CHUNK_SIZE);
   
   nextChunk.forEach((q, i) => {
@@ -206,7 +218,7 @@ function handleCanvasAction(text, author, imageUrl, btnElement, actionType) {
   
   // Visual feedback
   const originalIcon = btnElement.innerHTML;
-  btnElement.innerHTML = '<i class="fa-solid fa-circle-notch fa-spin"></i>';
+  btnElement.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i>';
   
   const canvas = document.getElementById('downloadCanvas');
   const ctx = canvas.getContext('2d');
@@ -218,6 +230,12 @@ function handleCanvasAction(text, author, imageUrl, btnElement, actionType) {
   img.crossOrigin = "Anonymous";
   
   img.onload = async () => {
+    if (document.fonts && document.fonts.load) {
+      await Promise.allSettled([
+        document.fonts.load('italic 64px "Cormorant Garamond"'),
+        document.fonts.load('600 45px "Outfit"')
+      ]);
+    }
     // 1. Background
     drawCoverImage(ctx, img, canvas.width, canvas.height);
     

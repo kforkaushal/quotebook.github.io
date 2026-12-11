@@ -16,7 +16,7 @@
   </script>
 
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>About Quotebook — Free Quotes &amp; Poster Studio</title>
+  <title>About Quotebook: Free Quotes &amp; Poster Studio</title>
   <meta name="description" content="Learn more about Quotebook, our mission to curate 78,000+ quotes across 57 topics, our Poster Studio, and the Quotebook Android app.">
   <meta name="keywords" content="about quotebook, quotebook mission, who made quotebook, quotes app about, quotebook team">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
@@ -71,7 +71,7 @@
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;600;700&family=IBM+Plex+Mono:wght@400&display=swap" rel="stylesheet">
 
   <!-- Font Awesome Icons -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -85,43 +85,43 @@
   <style>
     .page-content-wrapper {
       max-width: 800px;
-      margin: 120px auto 60px;
-      padding: 0 2rem;
+      margin: var(--space-3xl) auto var(--space-2xl);
+      padding: 0 var(--space-lg);
       color: var(--text-primary);
     }
     
     .page-title {
       font-family: var(--font-serif);
-      font-size: 3.5rem;
-      margin-bottom: 1.5rem;
+      font-size: var(--text-display-s);
+      margin-bottom: var(--space-lg);
       color: var(--accent-primary);
       text-align: center;
     }
     
     .page-content-wrapper p {
-      font-size: 1.15rem;
-      line-height: 1.8;
-      margin-bottom: 1.5rem;
+      font-size: var(--text-lead);
+      line-height: 1.75;
+      margin-bottom: var(--space-lg);
     }
     
     .page-content-wrapper h2 {
       font-family: var(--font-serif);
-      font-size: 2.2rem;
-      margin: 2.5rem 0 1rem;
+      font-size: var(--text-2xl);
+      margin: var(--space-xl) 0 var(--space-md);
       color: var(--text-primary);
     }
     
     .feature-list {
       list-style-type: none;
       padding-left: 0;
-      margin-top: 1.5rem;
+      margin-top: var(--space-lg);
     }
     
     .feature-list li {
       position: relative;
-      padding-left: 2rem;
-      margin-bottom: 1rem;
-      font-size: 1.1rem;
+      padding-left: var(--space-xl);
+      margin-bottom: var(--space-md);
+      font-size: var(--text-md);
     }
     
     .feature-list li i {
@@ -134,26 +134,19 @@
     .open-source-box {
       background: var(--paper-0);
       border: 1px solid var(--border-light);
-      border-left: 4px solid var(--accent-primary);
       border-radius: var(--radius-md);
-      padding: 1.75rem 2rem;
-      margin: 2.5rem 0;
+      padding: var(--space-lg) var(--space-xl);
+      margin: var(--space-xl) 0;
       box-shadow: var(--shadow-md);
       display: flex;
       flex-direction: column;
-      gap: 1rem;
-      transition: transform var(--transition-smooth), box-shadow var(--transition-smooth);
-    }
-    
-    .open-source-box:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-lg);
+      gap: var(--space-md);
     }
     
     .open-source-header {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: var(--space-sm);
     }
     
     .open-source-header i {
@@ -169,42 +162,41 @@
     }
     
     .open-source-box p {
-      margin-bottom: 0.5rem;
-      font-size: 1.05rem;
+      margin-bottom: var(--space-xs);
+      font-size: var(--text-md);
       color: var(--text-secondary);
     }
     
     .github-star-btn {
       display: inline-flex;
       align-items: center;
-      gap: 0.6rem;
+      gap: var(--space-xs);
       background: var(--ink-900);
-      color: #ffffff !important;
-      padding: 0.75rem 1.5rem;
+      color: var(--color-paper) !important;
+      padding: var(--space-sm) var(--space-lg);
       border-radius: var(--radius-pill);
       font-weight: 600;
       font-size: 0.95rem;
       text-decoration: none;
       width: fit-content;
-      transition: background var(--transition-fast), transform var(--transition-fast);
+      transition: background-color var(--transition-fast);
     }
     
     .github-star-btn:hover {
       background: var(--accent-primary);
-      transform: scale(1.03);
     }
     
     .github-star-btn i.fa-star {
-      color: #FFD700;
+      color: var(--orange-300);
     }
 
     @media (max-width: 768px) {
       .header-actions { display: none !important; }
-      .page-content-wrapper { margin: 90px auto 40px; padding: 0 1.25rem; }
+      .page-content-wrapper { margin: var(--space-2xl) auto var(--space-xl); padding: 0 var(--space-md); }
       .page-title { font-size: 2.2rem; }
-      .page-content-wrapper h2 { font-size: 1.6rem; margin: 1.5rem 0 1rem; }
-      .page-content-wrapper p, .feature-list li { font-size: 1.05rem; }
-      .open-source-box { padding: 1.25rem 1.25rem; }
+      .page-content-wrapper h2 { font-size: 1.6rem; margin: var(--space-lg) 0 var(--space-md); }
+      .page-content-wrapper p, .feature-list li { font-size: var(--text-md); }
+      .open-source-box { padding: var(--space-md); }
     }
   </style>
 </head>
@@ -254,22 +246,26 @@
 
   <main class="page-content-wrapper fade-in-up">
     <h1 class="page-title">About Quotebook</h1>
+
+    <figure class="editorial-hero-media">
+      <img src="data/img/poster-craft-flatlay.webp" width="960" height="600" loading="lazy" alt="Letterpress cotton quote cards on espresso wood with terracotta linen ribbon">
+    </figure>
     
     <p>Welcome to <strong>Quotebook</strong>, your ultimate destination for timeless wisdom, inspiration, and aesthetic creativity. We believe that words have the profound power to heal, motivate, and transform perspectives. That's why we've embarked on a mission to curate one of the largest and most beautifully presented collections of human thought.</p>
     
     <h2>Our Mission</h2>
-    <p>At Quotebook, our goal is to preserve and share the world's wisdom in an accessible, visually stunning format. With <strong>78,000+ carefully curated quotes</strong> spanning 100+ authors and 57 categories — plus 10,000+ offline quotes in our <a href="https://play.google.com/store/apps/details?id=me.quotebook.app" target="_blank" rel="noopener noreferrer" style="color:var(--accent-primary);font-weight:600;">Google Play Android app</a> — we aim to be a trusted home for timeless inspiration.</p>
+    <p>At Quotebook, our goal is to preserve and share lasting passages in a calm, legible format. With <strong>78,000+ curated quotes</strong> spanning 100+ authors and 57 categories, plus 10,000+ offline quotes in our <a href="https://play.google.com/store/apps/details?id=me.quotebook.app" target="_blank" rel="noopener noreferrer" style="color:var(--accent-primary);font-weight:600;">Google Play Android app</a>, we built a trusted home for focused reading.</p>
     
     <h2>What We Offer</h2>
     <ul class="feature-list">
       <li><i class="fa-solid fa-quote-left"></i> <strong>Curated Library:</strong> Browse over 78,000 quotes covering topics from Love and Philosophy to Motivation and Stoicism.</li>
-      <li><i class="fa-solid fa-wand-magic-sparkles"></i> <strong>Visual Poster Studio:</strong> Don't just read quotes—experience them. Our interactive Poster Studio allows you to pair your favorite quotes with breathtaking, high-resolution photography powered by Pixabay. Customize fonts, backgrounds, and layouts to create the perfect piece of digital art.</li>
-      <li><i class="fa-solid fa-volume-high"></i> <strong>Natural Speech Synthesis:</strong> Sometimes words are better heard. Our integrated text-to-speech engine allows you to listen to quotes aloud, making the experience accessible and immersive.</li>
-      <li><i class="fa-solid fa-bolt"></i> <strong>Lite Mode:</strong> We care about accessibility. Our built-in Lite Mode ensures the site remains lightning-fast while saving data, making Quotebook usable on any network connection.</li>
+      <li><i class="fa-solid fa-wand-magic-sparkles"></i> <strong>Visual Poster Studio:</strong> Pair quotes with photography, adjust typography, choose 1:1, 4:5, or 16:9 sizing, and export crisp PNG cards right in your browser.</li>
+      <li><i class="fa-solid fa-volume-high"></i> <strong>Natural Speech Synthesis:</strong> Listen to quotes read aloud cleanly with built-in Web Speech controls.</li>
+      <li><i class="fa-solid fa-bolt"></i> <strong>Lite Mode:</strong> Toggle low-data reading view so Quotebook stays fast on slow mobile networks.</li>
     </ul>
 
     <h2>The Technology & Open Source</h2>
-    <p>Quotebook is designed as a modern editorial web application. We've prioritized performance, clean aesthetics, and a seamless user experience. Whether you are browsing on a desktop or creating posters on a mobile device, our responsive design ensures everything works beautifully.</p>
+    <p>Quotebook is built for speed, legibility, and responsive reading across desktop and mobile browsers.</p>
     
     <div class="open-source-box">
       <div class="open-source-header">
@@ -301,7 +297,7 @@
 
       <div class="footer-links">
         <div class="footer-col">
-          <h4>Navigation</h4>
+          <h3>Navigation</h3>
           <a href="/">Home</a>
           <a href="quotes.html">Quotes Library</a>
           <a href="poster.html">Poster Studio</a>
@@ -312,7 +308,7 @@
         </div>
 
         <div class="footer-col">
-          <h4>Categories</h4>
+          <h3>Categories</h3>
           <a href="quotes/popular-quotes.html">Popular Quotes</a>
           <a href="quotes/stoic-philosophy/stoic-philosophy-seneca-wisdom.html">Wisdom</a>
           <a href="quotes/stoic-philosophy/stoic-philosophy-marcus-aurelius-style.html">Philosophy</a>
